@@ -289,3 +289,11 @@ trains an RL policy, including the first time it does.
   Unitree R1 walk brain at `PoRobotTrain/logs/unite/r1_walk_*/policy.onnx`.
 - **Legacy brains are grandfathered.** Shipped non-UNITE brains keep running and are not migrated. New training runs,
   including retrains of those brains, use UNITE.
+- **Direction: this whole repo moves onto UNITE.** Owner direction (2026-11-30): every Po RL repo ends up fully on UNITE,
+  not only its new runs. Whenever you touch training here, move it a step along `RULES.md` section 5 (Part 1 contract
+  lock, Part 2 interface and export guard, Part 3 runtime refusal, Part 5 legacy registry), and retrain a grandfathered
+  brain the UNITE way the next time it needs work. `/global/queue` on PoPunkouterSoftware tags every training job UNITE
+  or legacy; the goal is no legacy jobs left.
+  First blocker here: the five bodies (`grandpa`, `kim`, `matt`, `mom`, `tong`) have no UNITE creature (`RULES.md`
+  section 9, gap 7). Building their contracts through `tools/build_creatures.py` is an owner decision; until it is
+  made, report the gap rather than inventing an interface.
