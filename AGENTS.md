@@ -1,5 +1,7 @@
 # UU_AGENT (agents.md)
 
+For UNITE model and brain work, follow the shared guidance in `../PoPunkouterSoftware/docs/unite/docs/AGENTS-SECTION.md`.
+
 Three parts: **1. Coding standard** (the UU_AGENT rules, repo notes, CI/CD and the Po Game Standard),
 **2. Concurrent work**, **3. Verify the repo** (exact commands).
 
