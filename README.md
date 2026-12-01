@@ -42,9 +42,7 @@ importer needs); then the editor target builds. Exact verify commands: AGENTS.md
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup_urlab.ps1
 # Python: the reference engine + checks (Python 3.12; MuJoCo pinned in tools/requirements.txt). No trainer here.
-uv venv .venv --python 3.12
-uv pip install -p .venv -r tools/requirements.txt
-.venv/Scripts/python.exe -m pytest           # the CPU test suite (tests/)
+uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python -m pytest   # the CPU test suite (tests/); uv builds a throwaway env, no .venv
 ruff check . ; ruff format --check .
 ```
 
@@ -62,7 +60,7 @@ their brains, `league.json` and `winprob.json` into this repo's `data/` by path.
 ### 2. Generate Character Bodies & Build Unreal Scene
 ```powershell
 # Generate Grandpa and Kim MuJoCo MJCF models and fingerprint specs
-.venv/Scripts/python.exe tools/build_body.py data/characters/grandpa.json --blue data/characters/kim.json
+uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/build_body.py data/characters/grandpa.json --blue data/characters/kim.json
 
 # Build the arena level pairing in Unreal Editor (idempotent commandlet)
 UnrealEditor-Cmd.exe PoSlapUnreal.uproject -run=pythonscript -script="scripts/build_scene.py" -unattended
@@ -80,7 +78,7 @@ UnrealEditor.exe PoSlapUnreal.uproject /Game/Project/Environments/Levels/L_Arena
 ### 4. Deterministic Replay & Parity Verification
 ```powershell
 # Verify bit-identical match event sequence against Python MuJoCo reference
-.venv/Scripts/python.exe tools/match.py compare data/models/brains/grandpa_final.onnx Saved/URLab/live_ue.json --mjb Saved/URLab/scene_compiled.mjb
+uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/match.py compare data/models/brains/grandpa_final.onnx Saved/URLab/live_ue.json --mjb Saved/URLab/scene_compiled.mjb
 ```
 
 ### 5. Before/after screenshots (`SCREENSHOTS/`)

@@ -1,5 +1,5 @@
 """Run from data/ with PYTHONPATH=../tools: records the first turns of a Grandpa match (red strikes) as per-body world transforms at 30 fps.
-../.venv/Scripts/python.exe ../scripts/record_motion.py <out.json> [seconds]"""
+uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/record_motion.py <out.json> [seconds]"""
 
 import json
 import sys

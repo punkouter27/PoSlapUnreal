@@ -1,7 +1,7 @@
 """Brain weights for Android: UE 5.8 has no ONNX runtime there, so USlapController rebuilds each brain for NNE's basic
 CPU runtime from these files (normalise, clip, actor and critic ELU MLPs). One file per /Game/Project/RL_Policies/Brains asset:
 
-    .venv/Scripts/python.exe tools/export_cpu_brains.py   -> Content/Data/Brains/<asset>.bin
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/export_cpu_brains.py   -> Content/Data/Brains/<asset>.bin
 
 Format (little-endian): int32 tensor count, then per tensor int32 ndims, int32 dims[ndims], float32 data (row-major,
 PyTorch layout). Order: mean, std, clip lo, clip hi, then (weight, bias) per linear layer: actor's, then critic's.

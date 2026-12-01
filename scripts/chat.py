@@ -3,8 +3,8 @@ Saved/Commentary/hype.json once a second: {"hype": 0-1, "rate": messages a minut
 "channel": ...}. ASlapHUD shows it top right and lifts the crowd with it; scripts/commentator.py reads the mood.
 Chat never touches the match: no votes, no triggers (2026-10-22: no viewer voting).
 
-    .venv/Scripts/python.exe scripts/chat.py <twitch channel>
-    .venv/Scripts/python.exe scripts/chat.py --demo        (made-up chat: checks without a stream)
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/chat.py <twitch channel>
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/chat.py --demo        (made-up chat: checks without a stream)
 
 Hype: messages over the last 20 s, a hype word or emote ("KO", "LETS GO", "PogChamp", "!!!") counting triple, through
 1 - exp(-score / 15): a quiet chat sits near 0, one hype message a second reaches 0.98.

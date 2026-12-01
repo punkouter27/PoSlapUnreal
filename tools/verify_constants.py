@@ -1,6 +1,6 @@
 """The three engines must agree on the numbers they share.
 
-    .venv/Scripts/python.exe tools/verify_constants.py        (standard library only: CI runs it without the venv)
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/verify_constants.py        (standard library only: plain python works too)
 
 tools/constants.py and data/rules.json are the one source of truth. Unreal and the browser do not type the
 numbers: gen_constants.py writes Source/PoSlapUnreal/SlapShared.gen.h and Web/shared.gen.js, and the C++ and JS read

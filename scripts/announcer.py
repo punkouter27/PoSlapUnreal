@@ -1,6 +1,6 @@
 """The ring announcer: every line the game calls out, as placeholder WAVs until real recordings exist.
 
-    .venv/Scripts/python.exe scripts/announcer.py        (Windows: uses the built-in speech engine)
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/announcer.py        (Windows: uses the built-in speech engine)
     (then scripts/voice_import.py imports them to /Game/Project/Core/Audio/Announcer/S_A_<key>)
 
 Writes Content/Art/Exports/Audio/Announcer/<key>.wav (32 kHz mono). Each line is spoken by Windows' own speech engine

@@ -1,8 +1,8 @@
 """Render a highlight reel: super slow motion in which every frame is one real MuJoCo step.
 
-    .venv/Scripts/python.exe scripts/highlight_reel.py                 the newest reel, 1080 x 1920
-    .venv/Scripts/python.exe scripts/highlight_reel.py --4k            2160 x 3840
-    .venv/Scripts/python.exe scripts/highlight_reel.py <file.reel> --from 0.4 --to 1.5 --tier 2
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/highlight_reel.py                 the newest reel, 1080 x 1920
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/highlight_reel.py --4k            2160 x 3840
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/highlight_reel.py <file.reel> --from 0.4 --to 1.5 --tier 2
 
 The game saves a reel 3 s after every knockout and after any slap of 9 m/s or more (ASlapHUD::ReelWatch ->
 Saved/PoSlap/reels/*.reel + .json: the last 6 s of physics steps, every body's pose per 5 ms step). This script plays one

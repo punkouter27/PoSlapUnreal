@@ -1,10 +1,10 @@
 """Physics audit (docs/20261104/physics3.md): what the strike does to the physics, per physics version, on the CPU.
 
-    .venv/Scripts/python.exe tools/physics_audit.py strikes --physics 3 --pairing gk --matches 6     (tunnelling, first-contact depth,
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/physics_audit.py strikes --physics 3 --pairing gk --matches 6     (tunnelling, first-contact depth,
                                                                                                momentum, head kinematics)
-    .venv/Scripts/python.exe tools/physics_audit.py cost --pairing gk                                (mj_step cost v1/v2/v3, CCD flags,
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/physics_audit.py cost --pairing gk                                (mj_step cost v1/v2/v3, CCD flags,
                                                                                                solver options; open-loop replay)
-    .venv/Scripts/python.exe tools/physics_audit.py tunnel --physics 3                              (the regression gate, item 29:
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/physics_audit.py tunnel --physics 3                              (the regression gate, item 29:
                                                                                                exit 1 if a hand at the peak speed
                                                                                                passes through a face shape)
 Matches are match.py's own (jittered exam starts), the brains as scripts/collision_review.py --brains v2.

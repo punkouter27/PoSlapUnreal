@@ -1,6 +1,6 @@
 """Watch a brain stand in a live MuJoCo window, with training-style pushes (Blueprint 6), in real time.
 
-    .venv/Scripts/python.exe tools/view_brain.py data/models/brains/mom_final_v3.onnx --char mom --physics 3
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/view_brain.py data/models/brains/mom_final_v3.onnx --char mom --physics 3
 
 Same loop as brain_cpu.rollout (and Unreal): every 4th physics step obs -> brain -> goals, Hill-capped muscles.
 Every --every s a 150-300 N shove for 0.1-0.2 s hits the chest or the head in a random direction (--push 0: none).

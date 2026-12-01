@@ -1,6 +1,6 @@
 """Unreal Editor Python: the broadcast's impact assets. Idempotent; build_scene.py calls add_ripple() on the skin it builds.
 
-    .venv/Scripts/python.exe scripts/broadcast_audio.py        (the WAVs, first)
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/broadcast_audio.py        (the WAVs, first)
     UnrealEditor-Cmd.exe PoSlapUnreal.uproject -run=pythonscript -script="<abs path>/Scripts/broadcast_fx.py" -unattended
 
 /Game/Project/Core/Audio/S_* (broadcast_audio.py's WAVs; CrowdLoop and Breath loop), RV_Arena (the hall's reverb); /Game/Project/Core/FX/NS_SlapSpray (the engine's DirectionalBurst

@@ -1,6 +1,6 @@
 """Drawn-mesh clipping at the slap: does the drawn palm sink into the drawn face?
 
-    .venv/Scripts/python.exe scripts/collision_mesh_clip.py
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/collision_mesh_clip.py
 
 Inputs: Saved/collision_review/p<physics>_<pairing>_poses.npz (scripts/collision_review.py: the hand and head bodies'
 poses at every palm-head contact step of real matches) and Saved/collision_review/<name>_rest.npz

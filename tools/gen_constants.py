@@ -1,7 +1,7 @@
 """Write the shared numbers for Unreal and the browser from constants.py and rules.json (the one source of truth).
 
-    .venv/Scripts/python.exe tools/gen_constants.py            write both files
-    .venv/Scripts/python.exe tools/gen_constants.py --check    exit 1 when a file on disk is not what this would write
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/gen_constants.py            write both files
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/gen_constants.py --check    exit 1 when a file on disk is not what this would write
 
     Source/PoSlapUnreal/SlapShared.gen.h   namespace SlapGen (plain C++: no Unreal types)
     Web/shared.gen.js                      ES module: the constants and RULES

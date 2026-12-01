@@ -240,7 +240,7 @@ Last full run (2026-12-01, after the training/ -> data/ + tools/ move): pytest 2
 test and the R1 guest tests); browser checks pass; `parity_check` 5/6 (non-blocking); editor build succeeds; PoSlap.*
 7/7 on D3D12; UI test PASS (16/16 widget checks).
 
-The steps one by one, from the repo root (Python 3.12 venv `.venv` with `tools/requirements.txt`, or the CI set:
+The steps one by one, from the repo root (`uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python ...` - no `.venv` in this repo - or the CI set:
 `pip install "mujoco==3.10.0" numpy onnxruntime pytest ruff`):
 
 ```

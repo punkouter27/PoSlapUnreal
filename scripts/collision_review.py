@@ -1,6 +1,6 @@
 """Collision review: real matches (tools/match.py's own loop, CPU MuJoCo), every contact measured per pair class.
 
-    .venv/Scripts/python.exe scripts/collision_review.py --physics 1 --pairing gk --matches 6 [--workers 6] [--brains v2]
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/collision_review.py --physics 1 --pairing gk --matches 6 [--workers 6] [--brains v2]
 
 Reads the models, never changes them (match.muscle_step is wrapped to look at d.contact after each physics step).
 Pair classes: palm_head (a hand box vs the other athlete's head), other_head (any other part vs that head),

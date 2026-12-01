@@ -1,6 +1,6 @@
 """voices.json: the manifest of every voice clip the game expects (schema po-voice-manifest/1).
 
-    .venv/Scripts/python.exe scripts/voice_manifest.py        (or: scripts/voice_pack.py --manifest)
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/voice_manifest.py        (or: scripts/voice_pack.py --manifest)
 
 Every card in data/characters x 5 emotions x 5 levels x 5 takes, with the real names: the source WAV
 Content/Art/Exports/Audio/Voice/<card>/<EMOTION>_<take>_<level>.wav and the asset it is imported as,

@@ -1,6 +1,6 @@
 """Character card + Blender skeleton -> MuJoCo athlete, solo scene and arena, with the Phase A checks.
 
-    .venv/Scripts/python.exe tools/build_body.py data/characters/grandpa.json [--blue data/characters/other.json]
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/build_body.py data/characters/grandpa.json [--blue data/characters/other.json]
 
 Writes models/<name>_solo.xml, models/<red>_vs_<blue>_arena.xml and models/<name>_fingerprint.json.
 Fails loudly on: a bad rig (A8), self-overlap that shrinking can't fix (A10), a model that explodes (A11),

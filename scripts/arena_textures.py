@@ -1,6 +1,6 @@
 """Arena textures (Content/Art/Raw/Arena_v2.blend), generated: power-of-two, colour in sRGB, data linear.
 
-    .venv/Scripts/python.exe scripts/arena_textures.py
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/arena_textures.py
 
 Per textured asset: <T>_D (base colour, sRGB), <T>_ORM (Unreal: R occlusion, G roughness, B metallic, linear),
 <T>_MASK (Unity HDRP: R metallic, G occlusion, B detail mask, A smoothness = 1 - roughness, linear), optional <T>_N

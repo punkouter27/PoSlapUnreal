@@ -1,8 +1,8 @@
 """Each character's voice pack: ANGRY, HAPPY, HURT, INSULT, CELEBRATE x 5 sounds x 5 levels (1 weakest .. 5 strongest),
 and voices.json, the manifest of every clip the game expects.
 
-    .venv/Scripts/python.exe scripts/voice_pack.py                  (rescan, rewrite voices.json)
-    .venv/Scripts/python.exe scripts/voice_pack.py --placeholders [--card <name>] [--report]
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/voice_pack.py                  (rescan, rewrite voices.json)
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/voice_pack.py --placeholders [--card <name>] [--report]
     (then, in Unreal: UnrealEditor-Cmd.exe PoSlapUnreal.uproject -run=pythonscript -script="<abs>/Scripts/voice_import.py" -unattended)
 
 Writes Content/Art/Exports/Audio/Voice/<card>/<EMOTION>_<sound>_<level>.wav (32 kHz mono 16-bit) for every character

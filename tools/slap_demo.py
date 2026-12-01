@@ -1,9 +1,9 @@
 """The reference slap (L2 imitation): wind-up, strike, follow-through, found by search in CPU MuJoCo under the brain's
 own limits, then imitated by the brain while it learns to strike (envs/slap.py).
 
-    .venv/Scripts/python.exe tools/slap_demo.py search [--char kim]  -> models/<char>_slap_demo.json (keyframes + per-brain-step reference)
-    .venv/Scripts/python.exe tools/slap_demo.py check      (replays it on 20 variations: hit, palm, speed, stays up)
-    .venv/Scripts/python.exe tools/slap_demo.py video out.gif
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/slap_demo.py search [--char kim]  -> models/<char>_slap_demo.json (keyframes + per-brain-step reference)
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/slap_demo.py check      (replays it on 20 variations: hit, palm, speed, stays up)
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/slap_demo.py video out.gif
     --physics 2: the realism batch's models (models/v2/, its own <char>_slap_demo.json there; the search starts from
     the v1 reference when v2 has none). Every path steps muscle_step (Hill's cap), as every engine does.
 

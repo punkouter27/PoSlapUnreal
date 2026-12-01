@@ -1,7 +1,7 @@
 """Turnkey onboarding script for a new roster athlete (e.g. 3rd player).
 
 Usage:
-    .venv\\Scripts\\python.exe scripts/onboard_athlete.py <raw_fbx_or_glb> <name> --height 1.80 --mass 85.0
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/onboard_athlete.py <raw_fbx_or_glb> <name> --height 1.80 --mass 85.0
 
 Steps automated:
 1. Rigs and exports the mesh via Blender (`scripts/rig_mixamo.py`) to `Content/Art/Exports/<Name>_rigged.fbx`

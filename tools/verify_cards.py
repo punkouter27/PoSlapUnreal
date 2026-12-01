@@ -1,7 +1,7 @@
 """CPU-only card, model and staging checks. These are the checks a CI runner can make
 without a GPU (verify_realism.py needs CUDA for the env steps).
 
-    .venv/Scripts/python.exe tools/verify_cards.py
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/verify_cards.py
 
 Every expectation is DERIVED from the same file the app reads - no live value is
 hard-coded here (the physics rate comes from the model's timestep, the joint set from

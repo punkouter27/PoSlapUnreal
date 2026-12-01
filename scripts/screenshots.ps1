@@ -32,8 +32,9 @@ param(
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$Py = Join-Path $Root ".venv\Scripts\python.exe"
-if (-not (Test-Path $Py)) { $Py = "python" }
+# Python runs through uv in a throwaway environment from tools\requirements.txt (no .venv in this repo).
+$Req = Join-Path $Root "tools\requirements.txt"
+function Invoke-Py { & uv run --no-project --python 3.12 --with-requirements $Req python @args }
 $Sizes = @(@(1366, 768), @(390, 844))
 $Stamp = (Get-Date).ToUniversalTime().ToString("yyMMdd")
 $Slug = "$Stamp-$Feature"
@@ -117,8 +118,8 @@ function Invoke-Capture([string]$Base, [string]$Dir, [string]$Prefix) {
 # Build Web/dist in $Tree, serve it, shoot it, stop the server.
 function Invoke-BuildAndCapture([string]$Tree, [string]$Dir, [string]$Prefix) {
     Push-Location $Tree
-    try { & $Py (Join-Path $Tree "Web\build.py") | Out-Null; if ($LASTEXITCODE) { throw "Web/build.py failed in $Tree" } } finally { Pop-Location }
-    $srv = Start-Process $Py -PassThru -WindowStyle Hidden -ArgumentList @("-m", "http.server", "$Port", "--bind", "127.0.0.1", "--directory", (Join-Path $Tree "Web\dist"))
+    try { Invoke-Py (Join-Path $Tree "Web\build.py") | Out-Null; if ($LASTEXITCODE) { throw "Web/build.py failed in $Tree" } } finally { Pop-Location }
+    $srv = Start-Process python -PassThru -WindowStyle Hidden -ArgumentList @("-m", "http.server", "$Port", "--bind", "127.0.0.1", "--directory", (Join-Path $Tree "Web\dist"))
     try {
         foreach ($i in 1..50) { try { Invoke-WebRequest "http://127.0.0.1:$Port/Web/" -UseBasicParsing -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep -Milliseconds 200 } }
         Invoke-Capture "http://127.0.0.1:$Port" $Dir $Prefix

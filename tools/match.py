@@ -1,8 +1,8 @@
 """Full Power Slap match in CPU MuJoCo (L5): the rules Unreal's USlapController plays, step for step.
 
-    .venv/Scripts/python.exe tools/match.py play data/models/brains/grandpa_L4.onnx [--first 0] [--mjb Saved/URLab/scene_compiled.mjb]
-    .venv/Scripts/python.exe tools/match.py exam data/models/brains/grandpa_L4.onnx --matches 100        (L5: no sim blow-ups)
-    .venv/Scripts/python.exe tools/match.py compare data/models/brains/grandpa_L4.onnx <unreal match .jsonl> --mjb ...  (same events)
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/match.py play data/models/brains/grandpa_L4.onnx [--first 0] [--mjb Saved/URLab/scene_compiled.mjb]
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/match.py exam data/models/brains/grandpa_L4.onnx --matches 100        (L5: no sim blow-ups)
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/match.py compare data/models/brains/grandpa_L4.onnx <unreal match .jsonl> --mjb ...  (same events)
     --blue <onnx>: blue's own brain (red plays the first one); tournament.py plays brains against each other this way.
 
 Rules (v1): a coin toss picks who strikes first; 3 rounds, each athlete strikes once per round, same order every round.

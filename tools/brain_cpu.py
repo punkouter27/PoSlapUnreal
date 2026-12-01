@@ -2,7 +2,7 @@
 same observation (docs/BRAIN_IO.md), same action rule, same timing. Used for checkpoint videos and for the
 live half of the matching check (Blueprint 8).
 
-    .venv/Scripts/python.exe tools/brain_cpu.py video data/models/brains/grandpa_L0.onnx out.gif
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python tools/brain_cpu.py video data/models/brains/grandpa_L0.onnx out.gif
 """
 
 import json

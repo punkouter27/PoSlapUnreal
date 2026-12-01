@@ -2,7 +2,7 @@
 stand pose (the fingerprint's stand_pose_rad) and a real slap contact (red's right hand box touching blue's head in a
 grandpa_final mirror match, CPU MuJoCo, tools/match.py's own loop; nothing is changed or saved in data/).
 
-    cd training; .venv/Scripts/python.exe ../Scripts/open_hands_poses.py [out.json]
+    uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python scripts/open_hands_poses.py [out.json]
 
 Writes Saved/open_hands/grandpa_poses.json: {"bodies": [...], "bind": [[x y z qw qx qy qz], ...], "stand": [...],
 "slap": [...], "slap_info": {...}}, one row per red body (prefix stripped), world frame. scripts/render_open_hands.py

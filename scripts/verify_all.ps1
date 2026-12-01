@@ -17,8 +17,9 @@ param(
 
 $ErrorActionPreference = "Continue"
 $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$Py = Join-Path $Root ".venv\Scripts\python.exe"   # uv venv .venv --python 3.12; uv pip install -p .venv -r tools\requirements.txt
-if (-not (Test-Path $Py)) { $Py = "python" }
+# Python runs through uv in a throwaway environment from tools\requirements.txt (no .venv in this repo).
+$Req = Join-Path $Root "tools\requirements.txt"
+function Invoke-Py { & uv run --no-project --python 3.12 --with-requirements $Req python @args }
 
 $Results = @()
 function Step($Name, $Script) {
@@ -35,11 +36,11 @@ function Step($Name, $Script) {
 }
 
 # --- the CPU-only gates -------------------------------------------------------------------------
-Step "Cards, models and packaged staging" { & $Py (Join-Path $Root "tools\verify_cards.py") }
-Step "The three engines agree on the shared numbers" { & $Py (Join-Path $Root "tools\verify_constants.py") }
-Step "Asset naming and folder conventions" { & $Py (Join-Path $Root "scripts\check_naming.py") }
+Step "Cards, models and packaged staging" { Invoke-Py (Join-Path $Root "tools\verify_cards.py") }
+Step "The three engines agree on the shared numbers" { Invoke-Py (Join-Path $Root "tools\verify_constants.py") }
+Step "Asset naming and folder conventions" { Invoke-Py (Join-Path $Root "scripts\check_naming.py") }
 # item 29: a hand at 15 m/s (1.5 x the fastest slap) never passes through a face shape at the 5 ms step (physics 3)
-Step "No tunnelling: hand vs face shapes at the 5 ms step" { & $Py (Join-Path $Root "tools\physics_audit.py") tunnel --physics 3 }
+Step "No tunnelling: hand vs face shapes at the 5 ms step" { Invoke-Py (Join-Path $Root "tools\physics_audit.py") tunnel --physics 3 }
 
 # --- the browser engine -------------------------------------------------------------------------
 if (-not $SkipWeb) {
@@ -50,7 +51,7 @@ if (-not $SkipWeb) {
     if (Test-Path (Join-Path $Root "Web\api_check.mjs")) {
         Step "Spectator API" { & node (Join-Path $Root "Web\api_check.mjs") }
     }
-    Step "The web build" { & $Py (Join-Path $Root "Web\build.py") }
+    Step "The web build" { Invoke-Py (Join-Path $Root "Web\build.py") }
 }
 
 # --- the CUDA-only gate -------------------------------------------------------------------------
@@ -58,7 +59,7 @@ if (-not $SkipWeb) {
 # PoPunkouterSoftware, read by path, never copied): it runs only when that checkout sits beside this repo.
 $Task = Join-Path (Split-Path -Parent $Root) "PoPunkouterSoftware\docs\unite\tasks\poslapunreal"
 if (-not $Quick -and (Test-Path (Join-Path $Task "verify_realism.py"))) {
-    Step "AI realism (needs CUDA; central trainer)" { & $Py (Join-Path $Task "verify_realism.py") }
+    Step "AI realism (needs CUDA; central trainer)" { Invoke-Py (Join-Path $Task "verify_realism.py") }
 }
 
 # --- the editor ---------------------------------------------------------------------------------
