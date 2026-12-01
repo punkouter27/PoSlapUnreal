@@ -1,6 +1,6 @@
 # Pixel Streaming: watch the match in a browser (http://localhost/ on this machine, http://<this PC's IP>/ on the LAN).
 #
-#   powershell -ExecutionPolicy Bypass -File scripts/stream.ps1 [-Brain training/models/brains/<x>.onnx] [-BlueBrain ...]
+#   powershell -ExecutionPolicy Bypass -File scripts/stream.ps1 [-Brain data/models/brains/<x>.onnx] [-BlueBrain ...]
 #
 # First run: clones Epic's signalling server + web player (PixelStreamingInfrastructure, branch UE5.8; UE 5.8's own
 # get_ps_servers.bat still defaults to UE5.7) into Saved/PixelStreaming; its start script installs Node packages. Then starts the

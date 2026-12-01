@@ -1,11 +1,11 @@
-"""The Unreal DataAsset USlapRewardConfig mirrors training/configs/reward_config.json (Po Game Standard C10)."""
+"""The Unreal DataAsset USlapRewardConfig mirrors data/configs/reward_config.json (Po Game Standard C10)."""
 
 import json
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "training/configs/reward_config.json"
+CONFIG = ROOT / "data/configs/reward_config.json"
 HEADER = ROOT / "Source/PoSlapUnreal/SlapRewardConfig.h"
 SOURCE = ROOT / "Source/PoSlapUnreal/SlapRewardConfig.cpp"
 

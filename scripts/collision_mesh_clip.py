@@ -1,6 +1,6 @@
 """Drawn-mesh clipping at the slap: does the drawn palm sink into the drawn face?
 
-    training/.venv/Scripts/python.exe scripts/collision_mesh_clip.py
+    .venv/Scripts/python.exe scripts/collision_mesh_clip.py
 
 Inputs: Saved/collision_review/p<physics>_<pairing>_poses.npz (scripts/collision_review.py: the hand and head bodies'
 poses at every palm-head contact step of real matches) and Saved/collision_review/<name>_rest.npz
@@ -21,7 +21,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[1]
-TRAIN = ROOT / "training"
+TOOLS = ROOT / "tools"  # match.py, constants.py (the Python reference)
 CR = ROOT / "Saved" / "collision_review"
 PAIR_CHARS = {"gg": ("grandpa", "grandpa"), "gk": ("grandpa", "kim"), "kk": ("kim", "kim")}
 NB = 2000
@@ -44,7 +44,7 @@ def frame(up, left):
 
 def rest_model(physics, rc, bc):
     os.environ["SLAP_PHYSICS"] = str(physics)
-    sys.path.insert(0, str(TRAIN))
+    sys.path.insert(0, str(TOOLS))
     import importlib
 
     import constants

@@ -4,7 +4,7 @@
 
 namespace
 {
-	/** The judges: speed, head snap, stagger, defence. Each weighs them differently (training/rules.json judge_weights). */
+	/** The judges: speed, head snap, stagger, defence. Each weighs them differently (data/rules.json judge_weights). */
 	constexpr auto& Weights = SlapGen::JudgeWeights;
 }
 

@@ -1,5 +1,5 @@
-"""Run from training/ (PYTHONPATH=.): records the first turns of a Grandpa match (red strikes) as per-body world transforms at 30 fps.
-.venv/Scripts/python.exe record_motion.py <out.json> [seconds]"""
+"""Run from data/ with PYTHONPATH=../tools: records the first turns of a Grandpa match (red strikes) as per-body world transforms at 30 fps.
+../.venv/Scripts/python.exe ../scripts/record_motion.py <out.json> [seconds]"""
 
 import json
 import sys

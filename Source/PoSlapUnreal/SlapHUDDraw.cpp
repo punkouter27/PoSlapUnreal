@@ -439,7 +439,7 @@ void ASlapHUD::DrawOverlays(const FSlapHud& H)
 			const float Ya = Y + (32.f + Row * a) * S;
 			TextBox(FString::Printf(TEXT("%s   ELO %.0f"), *H.Name[a], EloNum(HereCard[a])), 16.f * S, Ya, CardW - 16.f * S, TeamColor[a], 1.2f * S);	// the character's Elo (the menu's)
 			TextBox(H.Tape[a] + TEXT("  ") + H.Brain[a], 16.f * S, Ya + 17.f * S, CardW - 16.f * S, Grey, 0.85f * S);
-			if (const FString* L = Scout.Find(H.Brain[a])) TextBox(*L, 16.f * S, Ya + 31.f * S, CardW - 16.f * S, Gold, 0.85f * S);	// training/scouting.py
+			if (const FString* L = Scout.Find(H.Brain[a])) TextBox(*L, 16.f * S, Ya + 31.f * S, CardW - 16.f * S, Gold, 0.85f * S);	// PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py
 		}
 		TrackBox(TEXT("TaleOfTheTape"), 8.f * S, Y, CardW, CardH);
 		// the coin toss, under the tape

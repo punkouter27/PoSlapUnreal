@@ -2,8 +2,8 @@
 
 // USlapController's own helpers, shared by its .cpp files (SlapController*.cpp, SlapBrainIO.cpp, SlapMatch.cpp, ...).
 // Not a public header: nothing outside the controller includes it. The three engines' shared numbers are not typed
-// here: they come from SlapShared.gen.h (namespace SlapGen), which training/gen_constants.py writes from
-// training/constants.py and training/rules.json; training/verify_constants.py fails when that file is stale.
+// here: they come from SlapShared.gen.h (namespace SlapGen), which tools/gen_constants.py writes from
+// tools/constants.py and data/rules.json; tools/verify_constants.py fails when that file is stale.
 
 #include "CoreMinimal.h"
 #include "Dom/JsonObject.h"
@@ -18,7 +18,7 @@ namespace SlapCtl
 {
 	inline constexpr int32 ControlEvery = SlapGen::Decim;	// 50 Hz brain over 200 Hz physics
 	inline constexpr int32 NumObs = SlapGen::Obs;		// interface 4: 136 + heel/toe contact per foot (136-139); a brain reads its first NumIn
-	// the action low-pass (interface 4 only: brains >= LpfFromObs wide; training/constants.py LPF_*): before the rate limit,
+	// the action low-pass (interface 4 only: brains >= LpfFromObs wide; tools/constants.py LPF_*): before the rate limit,
 	// target = goal + alpha (target - goal), alpha = 1 - exp(-2 pi LpfHz / 50). The same maths in brain_cpu, the envs and sim.js
 	inline constexpr double LpfHz = SlapGen::LpfHz;
 	inline constexpr int32 LpfFromObs = SlapGen::LpfFromObs;
@@ -52,7 +52,7 @@ namespace SlapCtl
 		return Fp.TryGetArrayField(TEXT("max_joint_speed_rad_s"), Speeds) ? (*Speeds)[Joint]->AsNumber() : Fp.GetNumberField(TEXT("max_joint_speed_rad_s"));
 	}
 
-	/** One name per qpos slot; same as joint_names() in training/replay_check.py. */
+	/** One name per qpos slot; same as joint_names() in tools/replay_check.py. */
 	inline TArray<FString> QposNames(const mjModel* m)
 	{
 		TArray<FString> Out;

@@ -32,7 +32,7 @@ param(
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$Py = Join-Path $Root "training\.venv\Scripts\python.exe"
+$Py = Join-Path $Root ".venv\Scripts\python.exe"
 if (-not (Test-Path $Py)) { $Py = "python" }
 $Sizes = @(@(1366, 768), @(390, 844))
 $Stamp = (Get-Date).ToUniversalTime().ToString("yyMMdd")

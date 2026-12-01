@@ -2,10 +2,10 @@
 
 Every engine MUST build exactly this (Python envs and `brain_cpu.Athlete.obs`, Unreal `SlapBrainIO.cpp`, the browser
 `sim.js`). Any change here = change all of them, then rerun the matching checks. Inputs are only ever appended.
-(Restored 2026-11-13 from commit `cb01401`; the shared numbers now come from `training/gen_constants.py`.)
+(Restored 2026-11-13 from commit `cb01401`; the shared numbers now come from `tools/gen_constants.py`.)
 
 Timing: physics 200 Hz, brain every 4th physics step (50 Hz), decided *before* that step.
-Order of the 30 joints = `joint_order` in `training/models/<name>_fingerprint.json` (names without `red_`/`blue_`).
+Order of the 30 joints = `joint_order` in `data/models/<name>_fingerprint.json` (names without `red_`/`blue_`).
 Heading frame = world rotated by the pelvis yaw only (pelvis x-axis projected on the floor).
 Positions (xpos, site_xpos) come from `mj_kinematics` on the current qpos (mj_step leaves them one step behind).
 
@@ -46,7 +46,7 @@ Where: `brain_cpu.foot_contacts`, `envs/common.foot_contacts` (GPU, every env), 
 detach older views). Python vs browser on the same model agree on every step while the two states agree (gk, kk, gg
 arenas and the loco scene, 600 steps).
 
-**The match around the brain:** the rules are `training/rules.json` and the docstring of `training/match.py` (the
+**The match around the brain:** the rules are `data/rules.json` and the docstring of `tools/match.py` (the
 reference; Unreal and the browser play the same file through `SlapShared.gen.h` / `shared.gen.js`). What reaches the
 brain from them: role and clock (100–101); the striker's hand lag (105–107); the opponent's last strike (126–127);
 stamina and neck strength (128–129), both updated at the turn's end and logged in the `condition` event. Neck

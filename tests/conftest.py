@@ -7,7 +7,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-TRAINING = ROOT / "training"
+TOOLS = ROOT / "tools"  # the kept Python reference + checks (match.py, constants.py, gen_constants.py, ...)
+DATA = ROOT / "data"  # the runtime data the game, Web/ and the tools read (models/, characters/, rules.json, ...)
 
 
 @pytest.fixture

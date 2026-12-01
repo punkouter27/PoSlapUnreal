@@ -1,9 +1,9 @@
 """Serve PoSlap's web version: python Web/serve.py, then open http://localhost:8080/Web/
 
-Serves the repo root, so the page reads training/ (the arena XML, fingerprints, cards, ONNX brains) as the trainer
+Serves the repo root, so the page reads data/ (the arena XML, fingerprints, cards, ONNX brains) as the Python reference
 and Unreal do; .mjs and .wasm get their browser MIME types.
 
-Only Web/ and training/ are served: the rest of the checkout (.git with the full history, Saved/, Logs/, the venv)
+Only Web/ and data/ are served: the rest of the checkout (.git with the full history, Saved/, Logs/, the venv)
 is refused, so --host 0.0.0.0 does not publish it to the network.
 """
 
@@ -13,7 +13,7 @@ import http.server
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = ("Web", "training")  # the two directories the page actually reads
+ALLOWED = ("Web", "data")  # the two directories the page actually reads
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -52,7 +52,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             pass
 
     def _guard(self):
-        """Refuse anything outside Web/ and training/ (the .git directory, Saved/, Logs/, the venv).
+        """Refuse anything outside Web/ and data/ (the .git directory, Saved/, Logs/, the venv).
 
         The check is on the RESOLVED path, not the request path: SimpleHTTPRequestHandler
         drops ".." segments, so "/Web/../AGENTS.md" would otherwise walk straight out of

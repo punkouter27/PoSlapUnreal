@@ -1,4 +1,4 @@
-// The match (training/match.py, step for step: same rules, same order, same JSONL events): the toss, the turns, the
+// The match (tools/match.py, step for step: same rules, same order, same JSONL events): the toss, the turns, the
 // referee before and after each step, the result.
 
 #include "SlapController.h"
@@ -52,7 +52,7 @@ void USlapController::StartMatch(mjModel* m, mjData* d)
 	const FString Dir = FPaths::Combine(FPaths::ProjectDir(), TEXT("Logs/Gameplay"), FDateTime::Now().ToString(TEXT("%y%m%d")));
 	IFileManager::Get().MakeDirectory(*Dir, true);
 	Log = IFileManager::Get().CreateFileWriter(*FPaths::Combine(Dir, FString::Printf(TEXT("match_%s_%d_ue.jsonl"), *FDateTime::Now().ToString(TEXT("%H%M%S")), First)), FILEWRITE_AllowRead);	// commentator/clipper tail it live
-	FString Brains[2];	// logged for training/scouting.py (compare skips match_start)
+	FString Brains[2];	// logged for PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py (compare skips match_start)
 	{
 		FScopeLock L(&HudLock);
 		Brains[0] = Hud.Brain[0];
@@ -293,7 +293,7 @@ bool USlapController::PreStep(const mjModel* m, mjData* d)
 	}
 	if (Turn.Step % ControlEvery == 0 && Turn.TouchStep < 0)	// the feint read (match.py feint_read), every brain step until the touch
 	{
-		using R = FSlapSwingRead;	// the HUD's thresholds = training/constants.py FEINT_*
+		using R = FSlapSwingRead;	// the HUD's thresholds = tools/constants.py FEINT_*
 		const double V = Turn.LastSpeed;
 		if (V > Turn.FeintPeak) { Turn.FeintPeak = V; Turn.FeintAt = T; Turn.bFeintSwing = true; }
 		if (Turn.bFeintSwing && !Turn.bFeintTagged && T - Turn.FeintAt > R::FeintAfter && V < R::FeintPullBack * Turn.FeintPeak && Turn.FeintPeak > R::FeintMinPeak)

@@ -6,7 +6,7 @@ skeleton build_body.py expects. An AccuRig A-pose gets its arms straightened to 
 Keeps the original as Content/Art/Raw/<Name>_raw.blend. Bakes the bind (T-) pose, drops animation, puts the soles on
 Z=0 and scales to the card height, merges the source vertex groups into our bones (spine1+spine2+clavicles -> chest,
 toes -> foot, ...), limits to 4 weights per vertex. Writes Content/Art/Raw/<Name>_rigged.blend,
-Content/Art/Exports/<Name>_rigged.fbx and training/characters/<name>_skeleton.json (same stats as Grandpa's).
+Content/Art/Exports/<Name>_rigged.fbx and data/characters/<name>_skeleton.json (same stats as Grandpa's).
 """
 
 import json
@@ -282,7 +282,7 @@ out = {
     "torso_slices": slices,
     "torso_note": "z bands +-1.5cm, arm verts excluded, 3rd/97th percentile extents",
 }
-(ROOT / "training/characters" / f"{name}_skeleton.json").write_text(json.dumps(out, indent=1))
+(ROOT / "data/characters" / f"{name}_skeleton.json").write_text(json.dumps(out, indent=1))
 print(f"RIG OK: {len(ours)} bones, {len(V)} verts ({unweighted} unweighted), {len(slices)} torso slices")
 for n in ours:
     b = bones[n]

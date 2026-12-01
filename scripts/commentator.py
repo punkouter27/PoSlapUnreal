@@ -2,7 +2,7 @@
 the latest key event into one spoken line, shows it in the HUD (Saved/Commentary/latest.txt, ASlapHUD reads it) and says
 it with a Windows voice.
 
-    training/.venv/Scripts/python.exe scripts/commentator.py [--voice "Microsoft David Desktop"] [--no-ai] [--mute] [--azure]
+    .venv/Scripts/python.exe scripts/commentator.py [--voice "Microsoft David Desktop"] [--no-ai] [--mute] [--azure]
 
 Lines come from Claude (claude-opus-5-5, low effort) when credentials are available (ANTHROPIC_API_KEY or an
 `ant auth login` profile), else from templates. One line at a time: while a line is spoken, events pile up and only the

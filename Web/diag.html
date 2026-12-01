@@ -89,10 +89,10 @@ async function matchupFiles(part) {
   const urls = new Set();
   for (const mu of Object.values(MATCHUPS)) {
     const dir = mu.dir ?? "";
-    if (part === "arenas") urls.add(`../training/models/${dir}${mu.xml}`);
+    if (part === "arenas") urls.add(`../data/models/${dir}${mu.xml}`);
     for (const c of mu.corners) {
-      if (part === "brains") urls.add(`../training/models/brains/${c.brain}.onnx`);
-      if (part === "bodies") { urls.add(`../training/models/${dir}${c.char}_fingerprint.json`); urls.add(`../training/characters/${c.char}.json`); }
+      if (part === "brains") urls.add(`../data/models/brains/${c.brain}.onnx`);
+      if (part === "bodies") { urls.add(`../data/models/${dir}${c.char}_fingerprint.json`); urls.add(`../data/characters/${c.char}.json`); }
     }
   }
   return files([...urls]);

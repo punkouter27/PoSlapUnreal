@@ -25,14 +25,14 @@ const IN_BROWSER = typeof window !== "undefined";
 
 export async function loadMatch(mj, ort, get, emit, key = "gg") {
   const mu = MATCHUPS[key];
-  const m = mj.MjModel.from_xml_string(await get(`training/models/${mu.dir ?? ""}${mu.xml}`, "text"));
-  const fps = await Promise.all(mu.corners.map(c => get(`training/models/${mu.dir ?? ""}${c.char}_fingerprint.json`, "json")));
+  const m = mj.MjModel.from_xml_string(await get(`data/models/${mu.dir ?? ""}${mu.xml}`, "text"));
+  const fps = await Promise.all(mu.corners.map(c => get(`data/models/${mu.dir ?? ""}${c.char}_fingerprint.json`, "json")));
   const o = fps[0].option;   // Unreal's options (the red corner's fingerprint): the XML drops solver and iterations
   m.opt.timestep = o.timestep; m.opt.integrator = o.integrator; m.opt.solver = o.solver; m.opt.iterations = o.iterations;
   m.opt.gravity.set(o.gravity);
   const d = new mj.MjData(m);
   const corners = await Promise.all(mu.corners.map(async (c, i) => {
-    const s = await ort.InferenceSession.create(await get(`training/models/brains/${c.brain}.onnx`, "bytes"));
+    const s = await ort.InferenceSession.create(await get(`data/models/brains/${c.brain}.onnx`, "bytes"));
     const n = s.inputNames[0], out = s.outputNames[0];
     // each brain reads its own width (a shipped 136 brain: no foot contacts, no low-pass; docs/BRAIN_IO.md)
     const nIn = Number(s.inputMetadata?.[0]?.shape?.[1]) || 136;
@@ -58,7 +58,7 @@ export async function loadMatch(mj, ort, get, emit, key = "gg") {
     };
     policy.nIn = Math.min(nIn, OBS);
     policy.brain = c.brain;
-    return { ...c, fp: fps[i], card: await get(`training/characters/${c.char}.json`, "json"), policy };
+    return { ...c, fp: fps[i], card: await get(`data/characters/${c.char}.json`, "json"), policy };
   }));
   return { m, d, matchup: mu, match: new Match(mj, m, d, corners, emit, mu.defenderRole) };
 }

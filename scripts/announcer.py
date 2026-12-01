@@ -1,6 +1,6 @@
 """The ring announcer: every line the game calls out, as placeholder WAVs until real recordings exist.
 
-    training/.venv/Scripts/python.exe scripts/announcer.py        (Windows: uses the built-in speech engine)
+    .venv/Scripts/python.exe scripts/announcer.py        (Windows: uses the built-in speech engine)
     (then scripts/voice_import.py imports them to /Game/Project/Core/Audio/Announcer/S_A_<key>)
 
 Writes Content/Art/Exports/Audio/Announcer/<key>.wav (32 kHz mono). Each line is spoken by Windows' own speech engine
@@ -9,7 +9,7 @@ PA: the horn's band (250 Hz - 6.5 kHz), a little drive, the far stands' slapback
 A recording saved over a file under the same name is kept (manifest.json, as voice_pack.py).
 
 Lines: general ones (round calls, knockdown, knockout, the final bell, a draw, "one more and it's over") and, per
-character card in training/characters/, the introductions (red / blue corner), the winner by each way of winning, the
+character card in data/characters/, the introductions (red / blue corner), the winner by each way of winning, the
 danger call ("<name> is in trouble!") and the tournament champion. ASlapHUD::Announce plays them by key, one at a time.
 """
 
@@ -29,7 +29,7 @@ import broadcast_audio as ba  # noqa: E402
 from broadcast_audio import SR, at, band  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-CARDS = ROOT / "training" / "characters"
+CARDS = ROOT / "data" / "characters"
 OUT = ROOT / "Content" / "Art" / "Exports" / "Audio" / "Announcer"
 MANIFEST = OUT / "manifest.json"
 RATE = 32000

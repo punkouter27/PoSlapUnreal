@@ -1,6 +1,6 @@
 """Scuff and wear decals for the arena (podium and floor), generated: RGBA PNG, colour in sRGB, alpha = opacity.
 
-    training/.venv/Scripts/python.exe scripts/arena_decals.py
+    .venv/Scripts/python.exe scripts/arena_decals.py
 
 Writes Content/Art/Exports/Decals/ (512 x 512 unless noted, power of two, straight alpha, transparent edges so a
 decal never shows its box):

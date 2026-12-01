@@ -1,7 +1,7 @@
 """Broadcast sounds, synthesised (no recordings, no licences): Content/Art/Exports/Audio/*.wav, 44.1 kHz mono 16-bit,
 plus 32 kHz copies in Web/assets/audio/ for the browser.
 
-    training/.venv/Scripts/python.exe scripts/broadcast_audio.py      (then scripts/broadcast_fx.py imports them)
+    .venv/Scripts/python.exe scripts/broadcast_audio.py      (then scripts/broadcast_fx.py imports them)
 
 Each sound is a small physical model, not filtered noise:
 Slap, Slap1-3: palm and fingers landing a few ms apart (a flam of clicks), the air trapped between palm and cheek

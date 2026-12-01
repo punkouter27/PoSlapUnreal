@@ -57,7 +57,7 @@ void ASlapHUD::LoadTourney()
 	{
 		const FString Legacy = FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("PoSlap"), TEXT("tournament.json"));
 		TSharedPtr<FJsonObject> Old;
-		const TArray<TSharedPtr<FJsonValue>>* Champions;
+		const TArray<TSharedPtr<FJsonValue>>* Champions = nullptr;
 		if (FFileHelper::LoadFileToString(Text, *Legacy) &&
 			FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Old) && Old &&
 			Old->TryGetArrayField(TEXT("champions"), Champions))

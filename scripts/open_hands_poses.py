@@ -1,6 +1,6 @@
 """Grandpa's MuJoCo body frames for the open-hands check renders: bind (qpos0, the T-pose the mesh is skinned in), the
 stand pose (the fingerprint's stand_pose_rad) and a real slap contact (red's right hand box touching blue's head in a
-grandpa_final mirror match, CPU MuJoCo, training/match.py's own loop; nothing is changed or saved in training/).
+grandpa_final mirror match, CPU MuJoCo, tools/match.py's own loop; nothing is changed or saved in data/).
 
     cd training; .venv/Scripts/python.exe ../Scripts/open_hands_poses.py [out.json]
 
@@ -15,9 +15,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TRAIN = ROOT / "training"
-sys.path.insert(0, str(TRAIN))
-os.chdir(TRAIN)
+TOOLS = ROOT / "tools"  # match.py, brain_cpu.py (the Python reference)
+DATA = ROOT / "data"  # models, cards, brains
+sys.path.insert(0, str(TOOLS))
+os.chdir(DATA)
 
 import match  # noqa: E402
 import mujoco  # noqa: E402
@@ -25,7 +26,7 @@ import numpy as np  # noqa: E402
 from brain_cpu import muscle_step as real  # noqa: E402
 
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Saved/open_hands/grandpa_poses.json"
-BRAIN = TRAIN / "models/brains/grandpa_final.onnx"
+BRAIN = DATA / "models/brains/grandpa_final.onnx"
 
 m, fps, (red, blue) = match.load(None, "grandpa", "grandpa")
 ids = [i for i in range(m.nbody) if m.body(i).name.startswith(red)]

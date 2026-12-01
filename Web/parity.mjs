@@ -1,4 +1,4 @@
-// Python vs browser: replay a match training/match.py logged through sim.js and compare the referee's events.
+// Python vs browser: replay a match tools/match.py logged through sim.js and compare the referee's events.
 //   node Web/parity.mjs <Logs/Gameplay/YYMMDD/match_*.jsonl> [gg|kk|gk|kg]      (from the repo root)
 // The log's match_start gives the first striker, the seed and (rules.version 2) the rules; the brains are the pairing's
 // (loader.js MATCHUPS), so log the match with the same two. Env: SLAP_PHYSICS=<n> as check.mjs; SLAP_RULES=2 forces
@@ -20,9 +20,9 @@ const start = py.find(e => e.type === "match_start");
 const PHYS = Number(process.env.SLAP_PHYSICS || 1);
 const remap = p => {   // check.mjs remap: a physics version's models, the newest brain trained at or below it
   if (PHYS < 2) return p;
-  const b = p.match(/^training\/models\/brains\/(\w+)\.onnx$/);
-  if (b) return [4, 3, 2].filter(v => v <= PHYS).map(v => `training/models/brains/${b[1]}_v${v}.onnx`).find(f => fs.existsSync(f)) ?? p;
-  const v = p.replace(/^training\/models\/(?!brains\/)/, `training/models/v${PHYS}/`);
+  const b = p.match(/^data\/models\/brains\/(\w+)\.onnx$/);
+  if (b) return [4, 3, 2].filter(v => v <= PHYS).map(v => `data/models/brains/${b[1]}_v${v}.onnx`).find(f => fs.existsSync(f)) ?? p;
+  const v = p.replace(/^data\/models\/(?!brains\/)/, `data/models/v${PHYS}/`);
   return fs.existsSync(v) ? v : p;
 };
 const get = (p, kind) => (p = remap(p), kind === "text" ? fs.readFileSync(p, "utf8") : kind === "json" ? JSON.parse(fs.readFileSync(p, "utf8")) : new Uint8Array(fs.readFileSync(p)));

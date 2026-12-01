@@ -1,5 +1,5 @@
 // Reward penalty weights and curriculum thresholds, editable in the editor (Po Game Standard C9 / C10).
-// Mirrors training/configs/reward_config.json (what the Python trainer reads); tests/test_unreal_reward_mirror.py fails when the two differ.
+// Mirrors data/configs/reward_config.json (what the central Python trainer reads by path); tests/test_unreal_reward_mirror.py fails when the two differ.
 // Changing a value here or there does NOT retrain the shipped policies: they keep the weights they were trained with.
 #pragma once
 

@@ -24,7 +24,7 @@ from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 src, out = sys.argv[-2], sys.argv[-1]
-TEMPLATE = json.loads((ROOT / "training/characters/grandpa_skeleton.json").read_text())["bones"]
+TEMPLATE = json.loads((ROOT / "data/characters/grandpa_skeleton.json").read_text())["bones"]
 TEMPLATE_H = 1.70  # grandpa card height
 ARM_DOWN = math.radians(10)
 

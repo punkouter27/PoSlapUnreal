@@ -19,14 +19,14 @@ using namespace SlapCtl;
 namespace
 {
 	/** UE 5.8 has no ONNX runtime on Android: the same brain rebuilt for NNE's basic CPU runtime from the weights
-	 * training/export_cpu_brains.py stages in Content/Data/Brains (normalise, clip, then the actor and critic MLPs side by
+	 * tools/export_cpu_brains.py stages in Content/Data/Brains (normalise, clip, then the actor and critic MLPs side by
 	 * side: one output, the actions then the value). Null when the file is missing or malformed. */
 	UNNEModelData* RebuildForBasicCpu(const FString& Name)
 	{
 		TArray<uint8> Raw;
 		if (!FFileHelper::LoadFileToArray(Raw, *FPaths::Combine(FPaths::ProjectContentDir(), TEXT("Data/Brains"), Name + TEXT(".bin"))))
 		{
-			UE_LOG(LogSlap, Error, TEXT("No Content/Data/Brains/%s.bin (training/export_cpu_brains.py)"), *Name);
+			UE_LOG(LogSlap, Error, TEXT("No Content/Data/Brains/%s.bin (tools/export_cpu_brains.py)"), *Name);
 			return nullptr;
 		}
 		// int32 tensor count, then per tensor int32 ndims, int32 dims[ndims], float32 data: mean, std, clip lo, clip hi,

@@ -1,6 +1,6 @@
-"""Collision review: real matches (training/match.py's own loop, CPU MuJoCo), every contact measured per pair class.
+"""Collision review: real matches (tools/match.py's own loop, CPU MuJoCo), every contact measured per pair class.
 
-    training/.venv/Scripts/python.exe scripts/collision_review.py --physics 1 --pairing gk --matches 6 [--workers 6] [--brains v2]
+    .venv/Scripts/python.exe scripts/collision_review.py --physics 1 --pairing gk --matches 6 [--workers 6] [--brains v2]
 
 Reads the models, never changes them (match.muscle_step is wrapped to look at d.contact after each physics step).
 Pair classes: palm_head (a hand box vs the other athlete's head), other_head (any other part vs that head),
@@ -23,8 +23,9 @@ from multiprocessing import Pool
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TRAIN = ROOT / "training"
-BRAINS = TRAIN / "models" / "brains"
+TOOLS = ROOT / "tools"  # match.py, brain_cpu.py (the Python reference)
+DATA = ROOT / "data"  # models, cards, brains
+BRAINS = DATA / "models" / "brains"
 PAIRINGS = {  # red brain, blue brain, red character, blue character (the shipped brains, as the site plays them)
     "gg": ("grandpa_final", "grandpa_final", "grandpa", "grandpa"),
     "gk": ("grandpa_final_vs_kim", "kim_final_vs_grandpa", "grandpa", "kim"),
@@ -52,8 +53,8 @@ CLASSES = (
 def one(args):
     phys, pairing, i, brains = args
     os.environ["SLAP_PHYSICS"] = str(phys)
-    sys.path.insert(0, str(TRAIN))
-    os.chdir(TRAIN)
+    sys.path.insert(0, str(TOOLS))
+    os.chdir(DATA)
     import match
     import mujoco
     import numpy as np

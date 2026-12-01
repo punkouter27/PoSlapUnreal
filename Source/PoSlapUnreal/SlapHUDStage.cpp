@@ -376,7 +376,7 @@ void ASlapHUD::LoadSoftness(const FSlapHud& H)
 		SoftCard[a] = H.Card[a];
 		Softness[a] = 0.5f;
 		TSharedPtr<FJsonObject> J = Slap::ReadJson(FPaths::ProjectContentDir() / TEXT("Data") / (H.Card[a] + TEXT(".json")));
-		if (!J) J = Slap::ReadJson(FPaths::ProjectDir() / TEXT("training/characters") / (H.Card[a] + TEXT(".json")));
+		if (!J) J = Slap::ReadJson(FPaths::ProjectDir() / TEXT("data/characters") / (H.Card[a] + TEXT(".json")));
 		double Mass = 0.0, Height = 0.0;
 		if (J && J->TryGetNumberField(TEXT("mass_kg"), Mass) && J->TryGetNumberField(TEXT("height_m"), Height) && Height > 0.5)
 			Softness[a] = FMath::GetMappedRangeValueClamped(FVector2D(20.0, 32.0), FVector2D(0.25, 1.0), Mass / (Height * Height));

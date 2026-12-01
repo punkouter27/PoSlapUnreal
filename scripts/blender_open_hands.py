@@ -12,7 +12,7 @@ Content/Art/Raw/<Name>_rigged.blend, then scripts/blender_cheek_morphs.py's expo
 The hand model is Grandpa's (sized to his 18.4 x 8.4 x 3 cm box) scaled per axis to the athlete's own box.
 
 Per hand:
-  1. The hand box from training/models/<name>_solo.xml in the Blender frame: the box's pose in its body (geom pos/quat),
+  1. The hand box from data/models/<name>_solo.xml in the Blender frame: the box's pose in its body (geom pos/quat),
      the body's rest frame, turned into Blender by the rigid map Blender rest -> MuJoCo qpos0 (Kabsch over the 17 bone
      heads vs the 17 body origins, as scripts/grandpa_v2.py drives the rig) and anchored at the hand bone's head (bone =
      body position, as Web/art.js and Unreal pose the bones). Hand frame: u = the box's long axis (distal), w = its
@@ -57,7 +57,7 @@ from blender_cheek_morphs import add_cheek_morphs, export, rig_and_mesh  # noqa:
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "Content/Art/Raw"
-XML = ROOT / "training/models/grandpa_solo.xml"
+XML = ROOT / "data/models/grandpa_solo.xml"
 REF = np.array([0.0918, 0.042, 0.015])  # Grandpa's hand box half sizes (long, wide, thin): the SDF's own proportions
 
 
@@ -67,7 +67,7 @@ def paths(name):
     return (
         RAW / f"{Name}_rigged.blend",
         RAW / f"{Name}_rigged_scanhands.blend",
-        ROOT / f"training/models/{name}_solo.xml",
+        ROOT / f"data/models/{name}_solo.xml",
     )
 
 

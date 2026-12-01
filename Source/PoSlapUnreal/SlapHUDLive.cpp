@@ -65,9 +65,9 @@ void ASlapHUD::Live(const FSlapHud& H)
 
 void ASlapHUD::LoadLeague()
 {
-	// training/scouting.py: Elo and tendencies per brain from every logged match; a missing file = no scouting line
+	// PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py: Elo and tendencies per brain from every logged match; a missing file = no scouting line
 	if (DisplayPassOn()) LoadScoutLogs();	// Unreal's own match logs: each character's slap side and KO rate
-	const TSharedPtr<FJsonObject> J = Slap::ReadJson(FPaths::ProjectDir() / TEXT("training/models/league.json"));
+	const TSharedPtr<FJsonObject> J = Slap::ReadJson(FPaths::ProjectDir() / TEXT("data/models/league.json"));
 	if (!J) return;
 	const TSharedPtr<FJsonObject>* League = nullptr;
 	if (!J->TryGetObjectField(TEXT("brains"), League)) return;

@@ -133,7 +133,7 @@ private:
 	FVector HeadNow[2], PelvisNow[2], JointNow[2][NumJoints];	// Unreal cm, live (a replay draws older poses)
 	float Strain[2][NumJoints] = {};		// |force| / cap, eased; PeakStrain: the most this turn
 	float PeakStrain[2][NumJoints] = {};
-	// the flinch (training/envs/arena.py's own rule: the defender's head > 5 cm off where it stood, before the contact)
+	// the flinch (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/envs/arena.py's own rule: the defender's head > 5 cm off where it stood, before the contact)
 	int32 FlinchTurnKey = -1;
 	double FlinchTurnAt = -100.0, FlinchAt = -100.0;
 	FVector Head0 = FVector::ZeroVector;
@@ -162,7 +162,7 @@ private:
 	int32 ScoutShown = 0, RingDrawn = 0, ChipsDrawn = 0, StrainDrawn = 0;
 	double ScoutAt = -100.0;
 	int32 ScoutRound = 0, ScoutLogged = 0, ScoutRoundsSeen = 0;
-	TMap<FString, double> LeagueElo, LeagueKO;	// training/models/league.json per brain
+	TMap<FString, double> LeagueElo, LeagueKO;	// data/models/league.json per brain
 	float TickerY = 0.f;					// canvas y of the ticker row (Layout reserves it above the bottom anchors)
 	int32 WidgetChecks(FString& Out) const;	// -SlapUiTest: the display pass's assertions; returns the fails
 
@@ -198,7 +198,7 @@ private:
 	void Live(const FSlapHud& H);			// second screen: poses and events over a WebSocket (Web/live.py or Azure Web PubSub)
 	void LiveSend(const FString& Msg);
 	void PollSidecars(double Now);			// scripts/commentator.py's line, scripts/chat.py's hype
-	void LoadLeague();						// training/models/league.json (training/scouting.py): one scouting line per brain
+	void LoadLeague();						// data/models/league.json (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py): one scouting line per brain
 
 	// ---- the Slate layer (SlapHUDMenu.cpp)
 	void BuildUi();
@@ -210,7 +210,7 @@ private:
 	TSharedRef<SWidget> BuildBrainsTab();
 	TSharedRef<SWidget> BuildViewTab();
 	void FindBrainsAndLevels();
-	void LoadRoster();	// training/characters/*.json into the 16 roster slots
+	void LoadRoster();	// data/characters/*.json into the 16 roster slots
 	void OpenMenu(bool bOpen);
 	void Start();		// START / REMATCH: this pairing's next match, or open the picked pairing's level
 	void Travel(int32 P);	// START on another pairing: open its level (a fresh match there, its own default brains)
@@ -304,7 +304,7 @@ private:
 	int32 BigRound = 0, BigRoundMargin = 0, BigRoundWho = -1;	// or the round won by the most
 
 	// ---- the broadcast pass of 2026-11-12 (user: "do all" of the ten spectator features; render side first). Display only.
-	// the win probability (SlapHUDWinProb.cpp; training/winprob.py -> training/models/winprob.json)
+	// the win probability (SlapHUDWinProb.cpp; PoPunkouterSoftware/docs/unite/tasks/poslapunreal/winprob.py -> data/models/winprob.json)
 	void LoadWinProb();
 	double WinProb(const FSlapHud& H);		// P(red wins) from the score, knockdowns, neck, stamina; -1 = no model
 	void DrawWinProb(const FSlapHud& H);	// the thin row under the momentum bar
@@ -416,7 +416,7 @@ private:
 	int32 RosterSel = 0;
 	bool bMenu = false, bShowTelemetry = false, bShowCommentary = true, bShowDebug = false;	// COM: the play-by-play, on by default (2026-11-09)
 	bool bShowScience = false, bShowXRay = false, bSlowMo = true, bLive = false;
-	TArray<FAssetData> Brains;	// /Game/Project/RL_Policies/Brains in training/roster.json; a corner may pick those made for its character
+	TArray<FAssetData> Brains;	// /Game/Project/RL_Policies/Brains in data/roster.json; a corner may pick those made for its character
 	int32 BrainPick[2] = { INDEX_NONE, INDEX_NONE };	// index into Brains; none = keep the corner's current brain
 	TArray<FAssetData> Pairings;	// /Game/Project/Environments/Levels/L_Arena*: one level per pairing
 	int32 Pairing = INDEX_NONE, HerePairing = INDEX_NONE;
@@ -566,7 +566,7 @@ private:
 	bool bGasped = false;
 	TWeakObjectPtr<UAudioComponent> CrowdAudio;
 
-	// sidecars: chat hype (scripts/chat.py), the league (training/scouting.py)
+	// sidecars: chat hype (scripts/chat.py), the league (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py)
 	float Hype = 0.f;
 	FString ChatLine;
 	double ChatAt = -100.0;

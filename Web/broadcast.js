@@ -3,11 +3,11 @@
 // athletes, the page only draws them). Shared by the page (app.js) and the Node check (check.mjs).
 
 // ---- F5 the swing tag: FEINT or REAL (Source/PoSlapUnreal/SlapHUD.cpp, the F10 feint classifier) ------------------
-// The same rule and names as training/constants.py FEINT_* (match.py emits "feint" events from it). A swing that
+// The same rule and names as tools/constants.py FEINT_* (match.py emits "feint" events from it). A swing that
 // peaks above FEINT_MIN_PEAK and, FEINT_AFTER_S after the peak, has pulled back below FEINT_PULLBACK of it
 // without contact is a feint; a swing that lands is real. A new swing (FEINT_REARM of the old peak, FEINT_REARM_S
 // after it) re-arms the classifier.
-// (the numbers: shared.gen.js, written by training/gen_constants.py - the same ones sim.js and Unreal read)
+// (the numbers: shared.gen.js, written by tools/gen_constants.py - the same ones sim.js and Unreal read)
 import { FEINT_MIN_PEAK, FEINT_PULLBACK, FEINT_AFTER_S, FEINT_REARM, FEINT_REARM_S, REACT, CONTROL_HZ } from "./shared.gen.js";
 export { FEINT_MIN_PEAK, FEINT_PULLBACK, FEINT_AFTER_S, FEINT_REARM, FEINT_REARM_S };
 

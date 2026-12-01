@@ -1,6 +1,6 @@
 """The articulated athletes' physics contract (Po Game Standard): Earth gravity, joint limits, PD actuators, no
 collision between connected bodies, ground friction, primitive colliders and eye contact (gaze tracking through the
-neck joints). Checked on the arena the match engines load (training/models, MuJoCo 3.10.0)."""
+neck joints). Checked on the arena the match engines load (data/models, MuJoCo 3.10.0)."""
 
 import json
 import math
@@ -8,9 +8,9 @@ import math
 import mujoco
 import numpy as np
 import pytest
-from conftest import TRAINING
+from conftest import DATA
 
-ARENA = TRAINING / "models" / "grandpa_vs_kim_arena.xml"
+ARENA = DATA / "models" / "grandpa_vs_kim_arena.xml"
 PRIMITIVES = {
     mujoco.mjtGeom.mjGEOM_PLANE,
     mujoco.mjtGeom.mjGEOM_SPHERE,
@@ -26,7 +26,7 @@ def model():
 
 def test_earth_gravity_in_the_model_and_every_fingerprint(model):
     assert np.allclose(model.opt.gravity, [0, 0, -9.81])
-    for fp in (TRAINING / "models").glob("*_fingerprint.json"):
+    for fp in (DATA / "models").glob("*_fingerprint.json"):
         assert json.loads(fp.read_text(encoding="utf-8"))["option"]["gravity"] == [0.0, 0.0, -9.81], fp.name
 
 
@@ -70,7 +70,7 @@ def test_ground_friction_and_primitive_colliders(model):
 def test_gaze_tracking_turns_the_neck_toward_the_opponent(model, monkeypatch):
     """Eye contact (match.py gaze_*, the same maths as Unreal's ApplyGaze and sim.js): the neck-turn goal walks toward
     the opponent's eyes by at most GAZE_MAX_STEP per decision and stays inside the joint's range."""
-    monkeypatch.chdir(TRAINING)
+    monkeypatch.chdir(DATA)
     import match
     from constants import GAZE_MAX_STEP, GAZE_ON
 

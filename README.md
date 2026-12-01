@@ -41,17 +41,28 @@ A high-fidelity competitive Power Slap sports biomechanics simulation and autono
 importer needs); then the editor target builds. Exact verify commands: AGENTS.md, part 3.
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup_urlab.ps1
-# Python: trainer + checks (Python 3.12; MuJoCo pinned in training/requirements.txt)
-uv venv training/.venv --python 3.12
-uv pip install -p training/.venv -r training/requirements.txt
-training/.venv/Scripts/python.exe -m pytest           # the CPU test suite (tests/)
+# Python: the reference engine + checks (Python 3.12; MuJoCo pinned in tools/requirements.txt). No trainer here.
+uv venv .venv --python 3.12
+uv pip install -p .venv -r tools/requirements.txt
+.venv/Scripts/python.exe -m pytest           # the CPU test suite (tests/)
 ruff check . ; ruff format --check .
 ```
+
+**Layout.** `data/` is everything the game, the web port, the tests and the tools read at run time (`models/` with the
+arenas, fingerprints, `brains/`, `league.json`, `winprob.json`; `characters/`; `roster.json`; `rules.json`;
+`configs/reward_config.json`, which the Unreal DataAsset mirrors). `tools/` is the app-side Python: the reference match
+engine (`match.py`, `constants.py`, `brain_cpu.py`), `gen_constants.py` (writes `SlapShared.gen.h` and
+`Web/shared.gen.js`), the checks (`verify_cards.py`, `verify_constants.py`, `parity_check.py`, `replay_check.py`,
+`physics_audit.py`), `build_body.py` and the UNITE R1 guest runtime (`r1_guest.py`).
+
+**Training is not done here.** Brains are trained only centrally, with UNITE in PoPunkouterSoftware; this app's
+slap trainer, league and win-probability fit live in `../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/` and write
+their brains, `league.json` and `winprob.json` into this repo's `data/` by path.
 
 ### 2. Generate Character Bodies & Build Unreal Scene
 ```powershell
 # Generate Grandpa and Kim MuJoCo MJCF models and fingerprint specs
-training/.venv/Scripts/python.exe training/build_body.py training/characters/grandpa.json --blue training/characters/kim.json
+.venv/Scripts/python.exe tools/build_body.py data/characters/grandpa.json --blue data/characters/kim.json
 
 # Build the arena level pairing in Unreal Editor (idempotent commandlet)
 UnrealEditor-Cmd.exe PoSlapUnreal.uproject -run=pythonscript -script="scripts/build_scene.py" -unattended
@@ -69,7 +80,7 @@ UnrealEditor.exe PoSlapUnreal.uproject /Game/Project/Environments/Levels/L_Arena
 ### 4. Deterministic Replay & Parity Verification
 ```powershell
 # Verify bit-identical match event sequence against Python MuJoCo reference
-training/.venv/Scripts/python.exe training/match.py compare training/models/brains/grandpa_final.onnx Saved/URLab/live_ue.json --mjb Saved/URLab/scene_compiled.mjb
+.venv/Scripts/python.exe tools/match.py compare data/models/brains/grandpa_final.onnx Saved/URLab/live_ue.json --mjb Saved/URLab/scene_compiled.mjb
 ```
 
 ### 5. Before/after screenshots (`SCREENSHOTS/`)

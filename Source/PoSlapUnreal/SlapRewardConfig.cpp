@@ -4,7 +4,7 @@
 
 USlapRewardConfig::USlapRewardConfig()
 {
-	// Same order and values as training/configs/reward_config.json "curriculum".
+	// Same order and values as data/configs/reward_config.json "curriculum".
 	AddStage(TEXT("L0"), 2400.0f, TEXT("mean episode return over 100 episodes (guard role): stand 30 s"));
 	AddStage(TEXT("L1"), 2500.0f, TEXT("mean episode return over 100 episodes (guard role): guard hold in the foot box"));
 	AddStage(TEXT("L2"), 100.0f, TEXT("mean episode return over 100 episodes (strike role): strike a fixed head target"));

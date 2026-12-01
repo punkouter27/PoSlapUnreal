@@ -1,5 +1,5 @@
 """Bundle the web version for static hosting: python Web/build.py  ->  Web/dist/ (same layout as the dev server:
-dist/Web/ holds the page and its libraries, dist/training/ the arenas, fingerprints, cards and the brains loader.js names).
+dist/Web/ holds the page and its libraries, dist/data/ the arenas, fingerprints, cards and the brains loader.js names).
 
 The one version stamp (UTC yyMMdd of the HEAD commit) is written into index.html and diag.html here; /diag's check list
 (Web/diag_checks.json) is validated against what is bundled.
@@ -107,8 +107,8 @@ def matchup_files(loader):
         d = re.search(r'dir: "([\w/]+)"', head)
         d = d[1] if d else ""
         xml = re.search(r'xml: "([\w.]+)"', head)[1]
-        files.add(f"training/models/{d}{xml}")
-        files.update(f"training/models/{d}{c}_fingerprint.json" for c in re.findall(r'char: "(\w+)"', corners))
+        files.add(f"data/models/{d}{xml}")
+        files.update(f"data/models/{d}{c}_fingerprint.json" for c in re.findall(r'char: "(\w+)"', corners))
     if not files:
         raise SystemExit("build.py: no matchups parsed from Web/loader.js")
     return sorted(files)
@@ -132,7 +132,7 @@ def check_diag_list():
     missing = sorted(u for u in named if not (DIST / u).is_file())
     if missing:
         raise SystemExit("Web/diag_checks.json names files the bundle lacks: " + ", ".join(missing))
-    # training/ (arenas, fingerprints, cards, brains) is probed by the "matchups" checks, straight from loader.js
+    # data/ (arenas, fingerprints, cards, brains) is probed by the "matchups" checks, straight from loader.js
     bundled = [p.relative_to(DIST).as_posix() for p in (DIST / "Web").rglob("*") if p.is_file()]
     unprobed = sorted(u for u in bundled if u not in named and not u.endswith((".html", "diag_checks.json")))
     if unprobed:
@@ -157,9 +157,9 @@ chars = sorted(set(re.findall(r'char: "(\w+)"', loader)))
 brains = sorted(set(re.findall(r'brain: "(\w+)"', loader)))
 data = (
     matchup_files(loader)
-    + [f"training/characters/{c}.json" for c in chars]
-    + [f"training/models/brains/{b}.onnx" for b in brains]
-    + [f for f in ["training/models/league.json"] if (ROOT / f).exists()]
+    + [f"data/characters/{c}.json" for c in chars]
+    + [f"data/models/brains/{b}.onnx" for b in brains]
+    + [f for f in ["data/models/league.json"] if (ROOT / f).exists()]
 )  # scouting (app.js reads it if present)
 
 shutil.rmtree(DIST, ignore_errors=True)

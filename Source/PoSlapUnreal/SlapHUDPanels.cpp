@@ -4,7 +4,7 @@
 //
 // - the danger meter: the capture point (USlapController::Wobble) combined with the neck damage taken (the fatigue model:
 //   neck strength drops by neck_damage_per_snap x head snap per strike absorbed)
-// - FLINCH: the defender's head > 5 cm off where it stood before the contact (training/envs/arena.py's own flinch rule)
+// - FLINCH: the defender's head > 5 cm off where it stood before the contact (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/envs/arena.py's own flinch rule)
 // - the per-strike instant replay at the turn's end, captioned (palm peak, head snap), skippable (a tap, SPACE)
 // - the scouting card between rounds: Elo, KO rate, the favourite slap side
 // - joint strain (TAB): shoulder / elbow / wrist |actuator force| / its force cap, as heat on the joints
@@ -360,7 +360,7 @@ FString ASlapHUD::ScoutLine(int32 a) const
 	const FSlapHud& H = Last;
 	const FString& Card = H.Card[a];
 	FString Line = EloOf(Card);	// the character's own (Saved/PoSlap/elo.json)
-	if (const double* BrainElo = LeagueElo.Find(H.Brain[a])) Line += FString::Printf(TEXT("  brain %.0f"), *BrainElo);	// training/models/league.json
+	if (const double* BrainElo = LeagueElo.Find(H.Brain[a])) Line += FString::Printf(TEXT("  brain %.0f"), *BrainElo);	// data/models/league.json
 	// KO rate: the league's (per brain, every logged match) or Unreal's own logs (per character)
 	if (const double* KO = LeagueKO.Find(H.Brain[a])) Line += FString::Printf(TEXT("   KO %.0f%%"), 100.0 * *KO);
 	else if (const FIntPoint* K = LogKOs.Find(Card); K && K->Y > 0) Line += FString::Printf(TEXT("   KO %.0f%% of %d"), 100.0 * K->X / K->Y, K->Y);

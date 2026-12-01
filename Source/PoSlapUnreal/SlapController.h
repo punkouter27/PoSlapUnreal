@@ -13,7 +13,7 @@ class UNNEModelData;
 struct FSlapReel;
 namespace UE::NNE { class IModelInstanceCPU; }
 
-/** Match rules the HUD shows too: from SlapShared.gen.h (training/rules.json, training/constants.py). */
+/** Match rules the HUD shows too: from SlapShared.gen.h (data/rules.json, tools/constants.py). */
 namespace Slap
 {
 	inline constexpr int32 Rounds = SlapGen::Rounds;
@@ -106,9 +106,9 @@ public:
 	UPROPERTY(EditAnywhere, Category = "PoSlap")
 	ESlapControlMode Mode = ESlapControlMode::Policy;
 
-	/** Replay: reference from training/replay_check.py, relative to the project dir. */
+	/** Replay: reference from tools/replay_check.py, relative to the project dir. */
 	UPROPERTY(EditAnywhere, Category = "PoSlap")
-	FString ReplayFile = TEXT("training/replays/grandpa_vs_grandpa_arena_5s.json");
+	FString ReplayFile = TEXT("data/replays/grandpa_vs_grandpa_arena_5s.json");
 
 	UPROPERTY(EditAnywhere, Category = "PoSlap")
 	FString ReplayDump = TEXT("Saved/URLab/replay_ue.json");
@@ -123,7 +123,7 @@ public:
 
 	/** Policy: joint order, ranges, stand pose, speed limit; its card names the character card (fatigue, display name). */
 	UPROPERTY(EditAnywhere, Category = "PoSlap")
-	FString Fingerprint = TEXT("training/models/grandpa_fingerprint.json");
+	FString Fingerprint = TEXT("data/models/grandpa_fingerprint.json");
 
 	/** Policy: blue's own character (a mixed pairing, e.g. grandpa vs kim); empty = the same as red's. */
 	UPROPERTY(EditAnywhere, Category = "PoSlap")
@@ -223,7 +223,7 @@ private:
 		TArray<int32> Bodies, BodyParent;	// this athlete's bodies (id order) and each one's parent index in Bodies (-1 = root)
 		bool bFootDown[2] = { false, false };	// each sole's last contact state (the footstep's rising edge)
 		TArray<float> XPrev;				// brain X-ray: the observation at the last X-ray tick (empty = none yet)
-		// walk-in on the walking brain (training/envs/locomotion.py S2): command along the aisle, its gait clock
+		// walk-in on the walking brain (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/envs/locomotion.py S2): command along the aisle, its gait clock
 		TSharedPtr<UE::NNE::IModelInstanceCPU> WalkNet;
 		int32 WalkIn = 0, WalkOut = 1;
 		double WalkPhase = 0.0;
@@ -245,7 +245,7 @@ private:
 	void ApplyGaze(const mjModel* m, mjData* d);
 	void SeedGaze(const mjData* d);	// each turn's start: the world gaze biases on the eye line
 
-	// ---- match (training/match.py, step for step: same rules, same order, same JSONL events)
+	// ---- match (tools/match.py, step for step: same rules, same order, same JSONL events)
 	using FTurn = Slap::FSlapTurn;	// one turn's record (SlapReferee.h)
 	Slap::FSlapReferee Referee;	// the judges' cards, the round's turns and the decision (SlapReferee.h)
 	int32 Floor = -1, Podium = -1;
@@ -363,7 +363,7 @@ private:
 	double Timestep = 0.002;	// the model's (fingerprint) timestep: the HUD's sim clock
 	TArray<FAthlete> Athletes;
 	int32 Physics = 1;			// the fingerprint's physics version: 2 takes the strike impulse from the part that touched (match.py)
-	// Rules 2 (training/rules.json, match.py): no scripted kick, the stun, the count, flinch and clubbing, judge noise,
+	// Rules 2 (data/rules.json, match.py): no scripted kick, the stun, the count, flinch and clubbing, judge noise,
 	// the daze. On from physics SlapGen::Rules2FromPhysics; -SlapRules=2 forces them on any physics (the check switch,
 	// as python's SLAP_RULES=2)
 	bool bRules2 = false;

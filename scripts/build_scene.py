@@ -3,7 +3,7 @@
     UnrealEditor-Cmd.exe PoSlapUnreal.uproject -run=pythonscript -script="<abs path>/Scripts/build_scene.py" -unattended
 
 Pairing (roster): SLAP_RED / SLAP_BLUE = character card names (default grandpa / grandpa -> /Game/Project/Environments/Levels/L_Arena; any other
-pairing -> /Game/Project/Environments/Levels/L_Arena_<red>_vs_<blue>, arena model training/models/<red>_vs_<blue>_arena.xml from build_body.py
+pairing -> /Game/Project/Environments/Levels/L_Arena_<red>_vs_<blue>, arena model data/models/<red>_vs_<blue>_arena.xml from build_body.py
 --blue). Brains: SLAP_BRAIN (red) / SLAP_BLUE_BRAIN (blue), an .onnx path to import or a /Game/... asset; blue defaults to red's.
 An athlete's mesh, textures and skin are imported once (Content/Art/Exports/<Name>_rigged.fbx, <Name>_tex/); SLAP_REIMPORT=1 redoes them.
 
@@ -45,10 +45,10 @@ def import_file(src, dest, options=None, name=None):
 # ---- assets
 RED, BLUE = os.environ.get("SLAP_RED", "grandpa"), os.environ.get("SLAP_BLUE", "grandpa")
 PAIR = f"{RED}_vs_{BLUE}"
-# SLAP_PHYSICS=<n> (n > 1): the arena and fingerprints from training/models/v<n>/, into their own level, Blueprint and
+# SLAP_PHYSICS=<n> (n > 1): the arena and fingerprints from data/models/v<n>/, into their own level, Blueprint and
 # folder (/Game/Project/Environments/Levels/L_Arena_<pair>_v<n>, /Game/Project/Environments/Arena/v<n>/), so the shipped physics-1 levels stay as they are
 PHYS = int(os.environ.get("SLAP_PHYSICS", "1"))
-MODELS = "training/models/" if PHYS == 1 else f"training/models/v{PHYS}/"
+MODELS = "data/models/" if PHYS == 1 else f"data/models/v{PHYS}/"
 SUFFIX = "" if PHYS == 1 else f"_v{PHYS}"
 ARENA_DIR = "/Game/Project/Environments/Arena" if PHYS == 1 else f"/Game/Project/Environments/Arena/v{PHYS}"
 REIMPORT = os.environ.get("SLAP_REIMPORT") == "1"
@@ -203,8 +203,8 @@ def brain_asset(spec):
 
 
 brain = brain_asset(
-    os.environ.get("SLAP_BRAIN", "training/models/random_brain.onnx")
-)  # SLAP_BRAIN=training/models/brains/<char>_<level>.onnx
+    os.environ.get("SLAP_BRAIN", "data/models/random_brain.onnx")
+)  # SLAP_BRAIN=data/models/brains/<char>_<level>.onnx
 blue_brain = brain_asset(os.environ["SLAP_BLUE_BRAIN"]) if os.environ.get("SLAP_BLUE_BRAIN") else None
 
 # ---- level FIRST: wipe and save it so the old arena Blueprint has no references left (URLab refuses to import

@@ -1,6 +1,6 @@
 """Unreal Editor Python: put a trained brain on the arena's SlapController, nothing else (the scene and art stay).
 
-    set SLAP_BRAIN=training/models/brains/grandpa_L4.onnx
+    set SLAP_BRAIN=data/models/brains/grandpa_L4.onnx
     UnrealEditor-Cmd.exe PoSlapUnreal.uproject -run=pythonscript -script="<abs path>/Scripts/set_brain.py" -unattended
 
 SLAP_DEFENDER_ROLE: -1 (default; brains from L3 on) or 0 (guard brains before L3).

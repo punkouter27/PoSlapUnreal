@@ -55,8 +55,11 @@ namespace Slap
 
 	/** A project data file by its repo-relative path: the source checkout / editor, then the packaged
 	 *  Content/Data/<file> (Android / packaged builds stage the cards and fingerprints there), then Content/<path>. */
-	inline TSharedPtr<FJsonObject> LoadJson(const FString& RelPath)
+	inline TSharedPtr<FJsonObject> LoadJson(const FString& InRelPath)
 	{
+		// The runtime data moved from training/ to data/ on 2026-12-01; the arena Blueprints saved before that still
+		// carry "training/models/..." fingerprint paths (and old command lines may too): read them from data/.
+		const FString RelPath = InRelPath.StartsWith(TEXT("training/")) ? TEXT("data/") + InRelPath.RightChop(9) : InRelPath;
 		for (const FString& Path : { FPaths::Combine(FPaths::ProjectDir(), RelPath),
 			FPaths::Combine(FPaths::ProjectContentDir(), TEXT("Data"), FPaths::GetCleanFilename(RelPath)),
 			FPaths::Combine(FPaths::ProjectContentDir(), RelPath) })
@@ -68,13 +71,13 @@ namespace Slap
 	 * The roster: every character card in its slot ("slot": 1-16, else the first open one): the tape, its style, the
 	 * brains made for it (a new one shows "in training" until it graduates); the other slots are placeholders for
 	 * athletes still to come. Out holds one pair per slot: the tile's text and the card's detail text.
-	 * ponytail: the cards live in training/characters beside the project; a packaged (Android) build stages them in
+	 * ponytail: the cards live in data/characters beside the project; a packaged (Android) build stages them in
 	 * Content/Data, so both places are read.
 	 */
 	inline void LoadRoster(int32 Size, TArray<TPair<FString, FString>>& Out, const TArray<FString>& BrainNames, TArray<FString>* OutCardNames = nullptr)
 	{
 		TArray<FString> Files;
-		for (const FString& Dir : { FPaths::ProjectDir() / TEXT("training/characters"), FPaths::ProjectContentDir() / TEXT("Data") })
+		for (const FString& Dir : { FPaths::ProjectDir() / TEXT("data/characters"), FPaths::ProjectContentDir() / TEXT("Data") })
 		{
 			TArray<FString> Found;
 			IFileManager::Get().FindFiles(Found, *(Dir / TEXT("*.json")), true, false);
@@ -96,8 +99,8 @@ namespace Slap
 		};
 		for (const FString& F : Files)
 		{
-			// the card by name, from either place: training/characters/<name>.json or the staged Content/Data/<name>.json
-			const TSharedPtr<FJsonObject> C = LoadJson(TEXT("training/characters/") + F);
+			// the card by name, from either place: data/characters/<name>.json or the staged Content/Data/<name>.json
+			const TSharedPtr<FJsonObject> C = LoadJson(TEXT("data/characters/") + F);
 			if (!C) continue;
 			const FString Name = C->GetStringField(TEXT("name"));
 			FString Mine;
@@ -121,7 +124,7 @@ namespace Slap
 		for (int32 i = 0; i < Size; ++i)
 		{
 			if (!Out[i].Key.IsEmpty()) continue;
-			Out[i].Value = FString::Printf(TEXT("Slot %d is open.\nA new athlete: a rigged FBX -> scripts/rig_mixamo.py -> a card\ntraining/characters/<name>.json with \"slot\": %d -> build_body.py\n-> its own ladder (overnight.py --char <name> --queue)"), i + 1, i + 1);
+			Out[i].Value = FString::Printf(TEXT("Slot %d is open.\nA new athlete: a rigged FBX -> scripts/rig_mixamo.py -> a card\ndata/characters/<name>.json with \"slot\": %d -> build_body.py\n-> its own ladder (overnight.py --char <name> --queue)"), i + 1, i + 1);
 		}
 	}
 }

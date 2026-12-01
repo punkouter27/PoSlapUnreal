@@ -59,7 +59,7 @@ void USlapController::BindPolicy(mjModel* m, const FJsonObject* const (&Fps)[2])
 		CardName[c] = Fp.GetObjectField(TEXT("card"))->GetStringField(TEXT("name"));
 		// the card file, else the fingerprint's build-time copy of it: a build that staged only the fingerprint must not
 		// bind an athlete with a zero strike mass (no slap impulse, so no head snap, no stagger and no KO)
-		TSharedPtr<FJsonObject> Card = LoadJson(TEXT("training/characters/") + CardName[c] + TEXT(".json"));
+		TSharedPtr<FJsonObject> Card = LoadJson(TEXT("data/characters/") + CardName[c] + TEXT(".json"));
 		if (!Card) Card = Fp.GetObjectField(TEXT("card"));
 		if (Card)
 		{

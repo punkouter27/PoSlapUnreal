@@ -1,10 +1,10 @@
-"""A short seeded match on the shipped brains through the Python reference engine (training/match.py)."""
+"""A short seeded match on the shipped brains through the Python reference engine (tools/match.py)."""
 
 import pytest
 
 pytest.importorskip("onnxruntime")
 
-import match  # noqa: E402  (training/ is on pythonpath, see pyproject.toml)
+import match  # noqa: E402  (tools/ is on pythonpath, see pyproject.toml)
 
 RED = "models/brains/grandpa_final_vs_kim.onnx"
 BLUE = "models/brains/kim_final_vs_grandpa.onnx"
@@ -12,7 +12,7 @@ BLUE = "models/brains/kim_final_vs_grandpa.onnx"
 
 @pytest.fixture(scope="module")
 def played(monkeypatch_module):
-    monkeypatch_module.chdir(match.HERE)
+    monkeypatch_module.chdir(match.DATA)
     return [
         match.play(RED, 0, log=False, blue=BLUE, character="grandpa", blue_character="kim", seed=5) for _ in range(2)
     ]

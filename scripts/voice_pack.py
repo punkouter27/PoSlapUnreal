@@ -1,12 +1,12 @@
 """Each character's voice pack: ANGRY, HAPPY, HURT, INSULT, CELEBRATE x 5 sounds x 5 levels (1 weakest .. 5 strongest),
 and voices.json, the manifest of every clip the game expects.
 
-    training/.venv/Scripts/python.exe scripts/voice_pack.py                  (rescan, rewrite voices.json)
-    training/.venv/Scripts/python.exe scripts/voice_pack.py --placeholders [--card <name>] [--report]
+    .venv/Scripts/python.exe scripts/voice_pack.py                  (rescan, rewrite voices.json)
+    .venv/Scripts/python.exe scripts/voice_pack.py --placeholders [--card <name>] [--report]
     (then, in Unreal: UnrealEditor-Cmd.exe PoSlapUnreal.uproject -run=pythonscript -script="<abs>/Scripts/voice_import.py" -unattended)
 
 Writes Content/Art/Exports/Audio/Voice/<card>/<EMOTION>_<sound>_<level>.wav (32 kHz mono 16-bit) for every character
-card in training/characters/, 100 per card. A file that does not exist yet gets a synthesised placeholder in the
+card in data/characters/, 100 per card. A file that does not exist yet gets a synthesised placeholder in the
 card's voice (broadcast_audio.py's glottal pulses through vowel formants: the same voices as Grunt_<card> and
 Breath_<card>). A real recording takes a placeholder's place by being saved over it under the same name:
 manifest.json keeps the hash of every placeholder written, and a file whose hash no longer matches is a recording
@@ -47,7 +47,7 @@ import voice_manifest  # noqa: E402  (voices.json)
 from broadcast_audio import SR, band, glottal, high, low, reson, smooth_noise, t, vocal  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-CARDS = ROOT / "training" / "characters"
+CARDS = ROOT / "data" / "characters"
 OUT = ROOT / "Content" / "Art" / "Exports" / "Audio" / "Voice"
 MANIFEST = OUT / "manifest.json"  # the placeholders' hashes (a recording is a file whose hash no longer matches)
 EMOTIONS = voice_manifest.EMOTIONS  # what the game expects (voices.json, scripts/voice_manifest.py)
@@ -383,7 +383,7 @@ def content_id(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--card", action="append", help="only these cards (default: every card in training/characters)")
+    ap.add_argument("--card", action="append", help="only these cards (default: every card in data/characters)")
     ap.add_argument("--report", action="store_true", help="a listening page in SCREENSHOTS/<YYMMDD>_voice_pack/")
     ap.add_argument(
         "--placeholders", action="store_true", help="also (re)write the placeholder WAVs (the game ignores them)"

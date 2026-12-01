@@ -1,9 +1,9 @@
 // PoSlap match in the browser: MuJoCo (WASM, the version we train with) moves the athletes, the trained ONNX brains
-// decide, the referee and judges are training/match.py's (Unreal's USlapController mirrors the same rules).
+// decide, the referee and judges are tools/match.py's (Unreal's USlapController mirrors the same rules).
 // Each corner reads its own fingerprint and character card, as Unreal does for Grandpa vs Kim.
 
-// Every shared number comes from shared.gen.js, which training/gen_constants.py writes from training/constants.py and
-// training/rules.json (the one source of truth; Unreal reads SlapShared.gen.h from the same run). Nothing is retyped here.
+// Every shared number comes from shared.gen.js, which tools/gen_constants.py writes from tools/constants.py and
+// data/rules.json (the one source of truth; Unreal reads SlapShared.gen.h from the same run). Nothing is retyped here.
 import { OBS, LPF_HZ, LPF_FROM_OBS, LAGS, REACT, HILL_K, MIN_STAMINA, MIN_NECK, DECIM, CONTROL_HZ, GAZE_GAIN, GAZE_MAX_STEP,
   WATCH_MAX_STEP, FEINT_MIN_PEAK, FEINT_AFTER_S, FEINT_PULLBACK, FEINT_REARM, FEINT_REARM_S, RULES } from "./shared.gen.js";
 export { OBS };                            // interface 4 (136 + heel/toe contacts); a brain reads its own width
@@ -16,7 +16,7 @@ const hill = (fr, a, v, vmax) => {
   const u = Math.min(Math.abs(v) / vmax, 1), h = (1 - u) / (1 + u / HILL_K);
   if (v < 0) fr[2 * a] *= h; else if (v > 0) fr[2 * a + 1] *= h;
 };
-// MIN_STAMINA, MIN_NECK: the fatigue floors. The match rules are training/rules.json (RULES); HOLD and WALKIN are the page's own
+// MIN_STAMINA, MIN_NECK: the fatigue floors. The match rules are data/rules.json (RULES); HOLD and WALKIN are the page's own
 export const ROUNDS = RULES.rounds, STRIKE_CLOCK = RULES.strike_clock, RECOVERY = RULES.recovery, HOLD = 2, WALKIN = 3;
 const BOX = RULES.box, KICK_STEPS = RULES.kick_steps;
 // the feint read (FEINT_*, Unreal's SlapHUD F10): the striker's palm peaked above FEINT_MIN_PEAK
@@ -195,7 +195,7 @@ export class Match {
     this.dt = m.opt.timestep; this.series = [0, 0]; this.matchNo = 0;
     // physics 2 (build_body.py --physics 2): the strike impulse and speed come from the part that touched, not hand_r's
     this.physics = Number(corners[0].fp.physics ?? 1);
-    // Rules 2 (training/rules.json, match.py): from physics 4 on. No scripted kick, the stun, the count, the flinch and
+    // Rules 2 (data/rules.json, match.py): from physics 4 on. No scripted kick, the stun, the count, the flinch and
     // clubbing fouls, judge noise, the daze. Below it every line of rules 1 runs as before. Match.forceRules2 is the
     // checks' A/B switch (python's SLAP_RULES=2); Match.rules lets a check play with other numbers (never the page).
     this.r2 = this.physics >= RULES.rules2_from_physics || Match.forceRules2 === true;

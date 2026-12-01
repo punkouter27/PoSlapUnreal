@@ -1,8 +1,8 @@
 """voices.json: the manifest of every voice clip the game expects (schema po-voice-manifest/1).
 
-    training/.venv/Scripts/python.exe scripts/voice_manifest.py        (or: scripts/voice_pack.py --manifest)
+    .venv/Scripts/python.exe scripts/voice_manifest.py        (or: scripts/voice_pack.py --manifest)
 
-Every card in training/characters x 5 emotions x 5 levels x 5 takes, with the real names: the source WAV
+Every card in data/characters x 5 emotions x 5 levels x 5 takes, with the real names: the source WAV
 Content/Art/Exports/Audio/Voice/<card>/<EMOTION>_<take>_<level>.wav and the asset it is imported as,
 /Game/Project/Core/Audio/Voice/<card>/S_V_<card>_<EMOTION>_<take>_<level> (scripts/voice_import.py). Per take: whether
 whether a real recording exists (`exists`: a voice_pack.py placeholder - a file manifest.json lists as a placeholder
@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parents[1]
-CARDS = ROOT / "training" / "characters"
+CARDS = ROOT / "data" / "characters"
 OUT = ROOT / "Content" / "Art" / "Exports" / "Audio" / "Voice"
 MANIFEST = OUT / "manifest.json"  # voice_pack.py's placeholder hashes
 VOICES_JSON = OUT / "voices.json"

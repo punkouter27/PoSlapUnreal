@@ -6,7 +6,7 @@ is saved to the .blend).
 Writes Saved/collision_review/<name>_face.npz: the world positions (rest pose = MuJoCo qpos0, Blender frame) of every
 vertex whose head + neck weight is >= 0.3, its head weight, its neck weight, and every bone's head position. The lower
 jaw of Grandpa and Kim's whole lower face are skinned to the neck bone (docs/20261103/collision_review.md), so the head
-group alone misses the jaw. training/build_body.py --fit-jaw reads these files into <name>_skeleton.json ("face").
+group alone misses the jaw. tools/build_body.py --fit-jaw reads these files into <name>_skeleton.json ("face").
 """
 
 import sys

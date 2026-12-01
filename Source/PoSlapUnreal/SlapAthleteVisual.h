@@ -9,7 +9,7 @@ struct FMjRenderSnapshot;
 
 /**
  * The skinned athlete, moved bone by bone from MuJoCo bodies (display only, no physics).
- * Bone names == body names (training/build_body.py); bodies are found as "<anything>_<BodyPrefix><bone>".
+ * Bone names == body names (tools/build_body.py); bodies are found as "<anything>_<BodyPrefix><bone>".
  */
 UCLASS()
 class POSLAPUNREAL_API ASlapAthleteVisual : public AActor

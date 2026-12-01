@@ -136,10 +136,10 @@ void ASlapHUD::FindBrainsAndLevels()
 	Find(TEXT("/Game/Project/RL_Policies/Brains"), UNNEModelData::StaticClass(), true, Brains);
 	Brains.RemoveAll([](const FAssetData& B) { return B.AssetName.ToString().EndsWith(TEXT("_S2")); });	// walking brains: the walk-in's, not a match brain
 	Brains.Sort([](const FAssetData& A, const FAssetData& B) { return A.AssetName.LexicalLess(B.AssetName); });
-	// only the roster's brains are offered (training/roster.json); a build without training/ (Android) keeps every brain
+	// only the roster's brains are offered (data/roster.json); a build without data/ (Android) keeps every brain
 	FString RosterRaw;
 	TArray<TSharedPtr<FJsonValue>> Roster;
-	if (FFileHelper::LoadFileToString(RosterRaw, *(FPaths::ProjectDir() / TEXT("training/roster.json"))) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(RosterRaw), Roster) && Roster.Num())
+	if (FFileHelper::LoadFileToString(RosterRaw, *(FPaths::ProjectDir() / TEXT("data/roster.json"))) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(RosterRaw), Roster) && Roster.Num())
 	{
 		TSet<FString> Keep;
 		for (const TSharedPtr<FJsonValue>& R : Roster) Keep.Add(FPaths::GetBaseFilename(R->AsObject()->GetStringField(TEXT("brain"))));

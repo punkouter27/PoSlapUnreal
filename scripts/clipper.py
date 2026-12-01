@@ -2,7 +2,7 @@
 around it (8 s before, 2 s after) into Saved/Clips/KO_<YYMMDD_HHMMSS>.mp4 at the window's own 9:16 size, ready for
 Shorts / TikTok. Video only: the game's sound is not captured.
 
-    training/.venv/Scripts/python.exe scripts/clipper.py [--on ko,strike] [--fps 30]
+    .venv/Scripts/python.exe scripts/clipper.py [--on ko,strike] [--fps 30]
 
 ffmpeg (gdigrab) writes 2 s MPEG-TS segments in a ring of 10 (Saved/Clips/buffer); a clip is those segments joined
 without re-encoding. --on strike also clips every touch (4 s before, 2 s after).

@@ -183,7 +183,7 @@ int64 USlapController::HoldSteps(double Seconds)
 
 void USlapController::StepPolicy(mjModel* m, mjData* d)
 {
-	if (!RecordFile.IsEmpty())	// live matching check: same start as training/brain_cpu.py, record 5 s, no match
+	if (!RecordFile.IsEmpty())	// live matching check: same start as tools/brain_cpu.py, record 5 s, no match
 	{
 		if (StepCount == 0)	// Python's exact start state (URLab's own qpos0 differs by 1 ulp in blue's root quat)
 		{
@@ -198,7 +198,7 @@ void USlapController::StepPolicy(mjModel* m, mjData* d)
 		}
 		if (StepCount % ControlEvery == 0) Decide(m, d);
 	}
-	else if (Athletes.Num() == 2)	// the match (training/match.py)
+	else if (Athletes.Num() == 2)	// the match (tools/match.py)
 	{
 		if (bPendingMatch.exchange(false)) ApplyPending();	// the menu: new brains, a fresh match
 		if (bWaitForStart && MatchNo == 0)	// a normal launch: the menu first; both stand at the podium until START

@@ -17,7 +17,7 @@ param(
 
 $ErrorActionPreference = "Continue"
 $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$Py = Join-Path $Root "training\.venv\Scripts\python.exe"
+$Py = Join-Path $Root ".venv\Scripts\python.exe"   # uv venv .venv --python 3.12; uv pip install -p .venv -r tools\requirements.txt
 if (-not (Test-Path $Py)) { $Py = "python" }
 
 $Results = @()
@@ -35,11 +35,11 @@ function Step($Name, $Script) {
 }
 
 # --- the CPU-only gates -------------------------------------------------------------------------
-Step "Cards, models and packaged staging" { & $Py (Join-Path $Root "training\verify_cards.py") }
-Step "The three engines agree on the shared numbers" { & $Py (Join-Path $Root "training\verify_constants.py") }
+Step "Cards, models and packaged staging" { & $Py (Join-Path $Root "tools\verify_cards.py") }
+Step "The three engines agree on the shared numbers" { & $Py (Join-Path $Root "tools\verify_constants.py") }
 Step "Asset naming and folder conventions" { & $Py (Join-Path $Root "scripts\check_naming.py") }
 # item 29: a hand at 15 m/s (1.5 x the fastest slap) never passes through a face shape at the 5 ms step (physics 3)
-Step "No tunnelling: hand vs face shapes at the 5 ms step" { & $Py (Join-Path $Root "training\physics_audit.py") tunnel --physics 3 }
+Step "No tunnelling: hand vs face shapes at the 5 ms step" { & $Py (Join-Path $Root "tools\physics_audit.py") tunnel --physics 3 }
 
 # --- the browser engine -------------------------------------------------------------------------
 if (-not $SkipWeb) {
@@ -54,8 +54,11 @@ if (-not $SkipWeb) {
 }
 
 # --- the CUDA-only gate -------------------------------------------------------------------------
-if (-not $Quick) {
-    Step "AI realism (needs CUDA)" { & $Py (Join-Path $Root "training\verify_realism.py") }
+# The realism gate runs the brains in the training envs, which live with the central trainer (the UNITE task folder in
+# PoPunkouterSoftware, read by path, never copied): it runs only when that checkout sits beside this repo.
+$Task = Join-Path (Split-Path -Parent $Root) "PoPunkouterSoftware\docs\unite\tasks\poslapunreal"
+if (-not $Quick -and (Test-Path (Join-Path $Task "verify_realism.py"))) {
+    Step "AI realism (needs CUDA; central trainer)" { & $Py (Join-Path $Task "verify_realism.py") }
 }
 
 # --- the editor ---------------------------------------------------------------------------------

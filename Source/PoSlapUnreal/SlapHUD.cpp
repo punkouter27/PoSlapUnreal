@@ -621,7 +621,7 @@ void ASlapHUD::ReportShowcase(const FSlapHud& H)
 	if (H.Match == 0) return;
 	const int32 Side = FMath::Clamp(Team(H.Striker), 0, 1);
 	Showcase->ReportEpisodeReward(static_cast<float>(H.Value[Side]));
-	// curriculum stage: the striker's brain, named by the level its training passed (training/configs/reward_config.json)
+	// curriculum stage: the striker's brain, named by the level its training passed (data/configs/reward_config.json)
 	const FString& Brain = H.Brain[Side];
 	FString Stage = Brain.IsEmpty() ? FString(TEXT("n/a")) : Brain;
 	if (const USlapRewardConfig* Rewards = USlapShowcaseSettings::GetRewardConfig())

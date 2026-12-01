@@ -16,24 +16,20 @@ Plugins/*/Intermediate/
 __pycache__/
 *.pyc
 .venv/
-training/runs/
-training/checkpoints/
-training/logs/
+# Leftovers from before 2026-12-01, when this repo still trained (training now lives in
+# PoPunkouterSoftware/docs/unite/tasks/poslapunreal). Nothing reads them; they stay ignored so old clones stay clean.
+training/
+training_night/
+# The replay references tools/replay_check.py records (Unreal's -SlapReplay reads them); local only
+data/replays/
 
 # URLab is NOT tracked: Plugins/UnrealRoboticsLab is git-ignored below and recreated by scripts/setup_urlab.ps1
-training/replays/
 scripts/__pycache__/
 Logs/
 
 # Blender backups; FBX importers re-extract embedded textures
 *.blend1
 Content/Art/Exports/Kim_rigged.fbm/
-
-# Training scratch: a night driver's symlink farm over training/ (it runs a long job against its own
-# runs/ so the main runs are untouched) and the throwaway probes. Never commit these.
-training_night/
-training/_probe/
-training/_scratch_*.py
 
 # MuJoCo warning log (written next to whatever script ran)
 MUJOCO_LOG.TXT

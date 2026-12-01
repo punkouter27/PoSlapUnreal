@@ -4,7 +4,7 @@
 // The page is a broadcast HUD: the corner anchors (TL the match state, TC the rate, TR the view settings and the
 // stats toggle, BL the detailed telemetry; the name, settings and build stamp are the page's bar and footer), the athletes' plates, a bottom dock with the
 // spectator's pick and the tab row, and a bottom sheet (Match / Brains / View). TAB (or ≡) shows the detailed stats;
-// the default view stays clean. Everything here is display-only: the rules live in sim.js (= training/match.py).
+// the default view stays clean. Everything here is display-only: the rules live in sim.js (= tools/match.py).
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import loadMujoco from "@mujoco/mujoco";
@@ -428,7 +428,7 @@ function onEvent(e) {
       S.downAt = performance.now() / 1000;
       sound.knockdown(e.athlete === "red" ? -0.4 : 0.4);
       break;
-    case "stun":        // rules 2 (training/rules.json): ticker text only, no new UI yet
+    case "stun":        // rules 2 (data/rules.json): ticker text only, no new UI yet
       tick(`${sideName(e.athlete)} is stunned`, "bad");
       break;
     case "count_end":   // rules 2: the count is over (the knockdown's ten-count is already on screen)
@@ -544,7 +544,7 @@ $("replayCap").onclick = () => stopReplay();
 $("resAgain").onclick = () => rematch();
 
 // ---- the scouting card between rounds: Elo, KO rate, favourite slap side ------------------------------------------
-// From training/models/league.json (training/scouting.py: Elo and KO rate per brain) where it has the brain, else from
+// From data/models/league.json (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py: Elo and KO rate per brain) where it has the brain, else from
 // the matches watched in this browser (localStorage, per character: turns struck, strikes landed, KOs, the hand used)
 const SCOUT_KEY = "poslap.scout.v1";
 const scoutBook = (() => { try { return JSON.parse(localStorage.getItem(SCOUT_KEY)) || {}; } catch { return {}; } })();
@@ -740,7 +740,7 @@ const TABS = {
     row(...["auto", ...TIERS.slice().reverse()].map(t => btn(t === "auto" ? `Auto (${look.tier})` : t[0].toUpperCase() + t.slice(1), "gfx", look.auto ? t === "auto" : t === look.tier, t)),
       btn("Shake", "shake", look.shakeOn), btn(sound.muted ? "Sound off" : "Sound on", "sound", !sound.muted),
       btn(sound.synth ? "Audio: synth" : "Audio: samples", "audio", sound.synth), btn(replay.enabled ? "Replays on" : "Replays off", "replay", replay.enabled)),
-    el("div", "note", `${LIVE ? `Live: ${LIVE}. API on the same host: /api/match, /api/events.` : "Local match: the same rules as training/match.py."} Build ${BUILD} · OBS ${OBS} · 200 Hz.`),
+    el("div", "note", `${LIVE ? `Live: ${LIVE}. API on the same host: /api/match, /api/events.` : "Local match: the same rules as tools/match.py."} Build ${BUILD} · OBS ${OBS} · 200 Hz.`),
   ],
 };
 function renderSheet() {
@@ -1304,8 +1304,8 @@ addEventListener("resize", resize); resize();
 // ---- the loop: physics in real time, drawing every frame ---------------------------------------------------
 const get = async (p, kind) => { const r = await fetch("../" + p); if (!r.ok) throw new Error(`${p}: ${r.status}`); return kind === "text" ? r.text() : kind === "json" ? r.json() : new Uint8Array(await r.arrayBuffer()); };
 const MATCHUP = MATCHUPS[QS.get("m")] ? QS.get("m") : "gg";
-let league = {};   // training/models/league.json (training/scouting.py): Elo and tendencies per brain, if it has run
-try { league = (await get("training/models/league.json", "json")).brains || {}; } catch { }
+let league = {};   // data/models/league.json (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py): Elo and tendencies per brain, if it has run
+try { league = (await get("data/models/league.json", "json")).brains || {}; } catch { }
 let probe = null;   // Web/contacts.js: MuJoCo's contacts for the wear decals and the synthesised sound
 let game, speed = 1, paused = false, busy = false, debt = 0, prevT = performance.now();
 let started = false;      // the menu gates the match: nothing runs until the spectator picks one

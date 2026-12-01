@@ -118,7 +118,7 @@ def card_info(name):
     if name not in _cards:
         info = {}
         try:
-            folder = (ROOT / "training" / "characters").resolve()
+            folder = (ROOT / "data" / "characters").resolve()
             path = (folder / f"{name}.json").resolve()
             if path.parent == folder and path.is_file():
                 info = json.loads(path.read_text(encoding="utf-8"))
@@ -415,7 +415,9 @@ async def publisher_message(data):
                 "slow": msg.get("slow"),
             }
         )
-        wp = msg.get("wp")  # Unreal's win probability for red (training/winprob.py's model on the live state)
+        wp = msg.get(
+            "wp"
+        )  # Unreal's win probability for red (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/winprob.py's model on the live state)
         if isinstance(wp, (int, float)) and not isinstance(wp, bool) and 0.0 <= wp <= 1.0:
             state["win_prob"] = {"red": round(float(wp), 3), "blue": round(1.0 - float(wp), 3), "source": "unreal"}
         c = msg.get("c") or []
@@ -606,7 +608,7 @@ def schema():
             "result": "{how, winner, cards} or null",
             "last_strike": "{striker, part, palm, speed, t} or null",
             "danger": "{red, blue, source} the KO danger, 0..1",
-            "win_prob": "{red, blue, source} or null: the chance each corner wins from here (training/winprob.py, a "
+            "win_prob": "{red, blue, source} or null: the chance each corner wins from here (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/winprob.py, a "
             "logistic model on the score, knockdowns, neck and stamina), as Unreal's HUD shows it",
         },
         "derived": {

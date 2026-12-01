@@ -1,18 +1,19 @@
 """Turnkey onboarding script for a new roster athlete (e.g. 3rd player).
 
 Usage:
-    training\\.venv\\Scripts\\python.exe scripts/onboard_athlete.py <raw_fbx_or_glb> <name> --height 1.80 --mass 85.0
+    .venv\\Scripts\\python.exe scripts/onboard_athlete.py <raw_fbx_or_glb> <name> --height 1.80 --mass 85.0
 
 Steps automated:
 1. Rigs and exports the mesh via Blender (`scripts/rig_mixamo.py`) to `Content/Art/Exports/<Name>_rigged.fbx`
-   and `training/characters/<name>_skeleton.json`.
-2. Creates `training/characters/<name>.json` with anthropometric strike_mass scaling (`3.0 * mass / 78.0`)
+   and `data/characters/<name>_skeleton.json`.
+2. Creates `data/characters/<name>.json` with anthropometric strike_mass scaling (`3.0 * mass / 78.0`)
    and default stance/slap style if not already present.
-3. Runs `training/build_body.py` for `<name>` solo and all cross-pairings against existing roster athletes
+3. Runs `tools/build_body.py` for `<name>` solo and all cross-pairings against existing roster athletes
    (`grandpa`, `kim`, etc.), verifying A8-A12 realism checks.
-4. Searches for a clean reference slap (`training/slap_demo.py search --char <name>`).
-5. Registers the athlete in `training/roster.json` and generates a ready-to-run round-robin training queue
-   `training/runs/<name>_queue.json` (S1 -> S2 -> S3 -> L0-L3 -> L4 vs all opponents).
+4. Searches for a clean reference slap (`tools/slap_demo.py search --char <name>`).
+5. Registers the athlete in `data/roster.json` and generates a ready-to-run round-robin training queue
+   (S1 -> S2 -> S3 -> L0-L3 -> L4 vs all opponents) in the central trainer's runs folder,
+   `../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/runs/<name>_queue.json` (training is not done in this repo).
 """
 
 import argparse
@@ -22,8 +23,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TRAINING = ROOT / "training"
-CHARS = TRAINING / "characters"
+TOOLS = ROOT / "tools"
+DATA = ROOT / "data"
+CHARS = DATA / "characters"
+TASK = (
+    ROOT.parent / "PoPunkouterSoftware" / "docs" / "unite" / "tasks" / "poslapunreal"
+)  # the central trainer (read by path)
 
 
 def main():
@@ -48,7 +53,7 @@ def main():
     skel_rel = f"characters/{name}_skeleton.json"
     export_rel = f"Content/Art/Exports/{cap}_rigged.fbx"
 
-    if not (TRAINING / skel_rel).exists():
+    if not (DATA / skel_rel).exists():
         print(f"[1/5] Rigging {a.mesh} via Blender (scripts/rig_mixamo.py)...")
         subprocess.run(
             [
@@ -92,22 +97,22 @@ def main():
         print(f"[2/5] Using existing character card {card_path}.")
 
     print(f"[3/5] Building and validating MuJoCo body & cross-pairings for {name}...")
-    subprocess.run([sys.executable, str(TRAINING / "build_body.py"), str(card_path)], check=True)
+    subprocess.run([sys.executable, str(TOOLS / "build_body.py"), str(card_path)], check=True)
     existing = [p.stem for p in sorted(CHARS.glob("*.json")) if not p.stem.endswith("_skeleton") and p.stem != name]
     for other in existing:
         other_card = CHARS / f"{other}.json"
         subprocess.run(
-            [sys.executable, str(TRAINING / "build_body.py"), str(card_path), "--blue", str(other_card)], check=True
+            [sys.executable, str(TOOLS / "build_body.py"), str(card_path), "--blue", str(other_card)], check=True
         )
         subprocess.run(
-            [sys.executable, str(TRAINING / "build_body.py"), str(other_card), "--blue", str(card_path)], check=True
+            [sys.executable, str(TOOLS / "build_body.py"), str(other_card), "--blue", str(card_path)], check=True
         )
 
     print(f"[4/5] Searching reference slap trajectory for {name}...")
-    subprocess.run([sys.executable, str(TRAINING / "slap_demo.py"), "search", "--char", name], check=True)
+    subprocess.run([sys.executable, str(TOOLS / "slap_demo.py"), "search", "--char", name], check=True)
 
-    print(f"[5/5] Updating training/roster.json and generating training/runs/{name}_queue.json...")
-    roster_p = TRAINING / "roster.json"
+    print(f"[5/5] Updating data/roster.json and generating the central training queue {name}_queue.json...")
+    roster_p = DATA / "roster.json"
     roster = json.loads(roster_p.read_text(encoding="utf-8")) if roster_p.exists() else []
     if not any(r.get("card") == name for r in roster):
         roster.append({"name": display, "card": name, "brain": f"models/brains/{name}_final.onnx"})
@@ -126,12 +131,13 @@ def main():
     for other in existing:
         queue.append({"char": name, "vs": other, "level": "L4", "minutes": 60, "keep_going": True, "no_gate": True})
         queue.append({"char": other, "vs": name, "level": "L4", "minutes": 60, "keep_going": True, "no_gate": True})
-    q_path = TRAINING / "runs" / f"{name}_queue.json"
+    if not TASK.is_dir():
+        print(f"No {TASK} beside this repo: queue not written. Train {display} centrally (UNITE, PoPunkouterSoftware).")
+        return
+    q_path = TASK / "runs" / f"{name}_queue.json"
     q_path.parent.mkdir(parents=True, exist_ok=True)
     q_path.write_text(json.dumps(queue, indent=2), encoding="utf-8")
-    print(
-        f"Done! Ready to train {display} via: .venv\\Scripts\\python.exe overnight.py --char {name} --queue {name}_queue.json"
-    )
+    print(f"Done! Train {display} centrally: cd {TASK}; python overnight.py --char {name} --queue {name}_queue.json")
 
 
 if __name__ == "__main__":

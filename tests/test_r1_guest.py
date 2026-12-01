@@ -1,4 +1,4 @@
-"""The UNITE R1 guest runtime (training/r1_guest.py): golden parity and R14 refusal. Skips without the UNITE dir."""
+"""The UNITE R1 guest runtime (tools/r1_guest.py): golden parity and R14 refusal. Skips without the UNITE dir."""
 
 import json
 

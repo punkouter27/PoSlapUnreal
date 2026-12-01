@@ -79,12 +79,17 @@ MuJoCo Warp / URLab.
 
 ### Repo notes (PoSlapUnreal)
 
-- **Engines:** three engines step the same MuJoCo physics and read the same generated numbers: the Python trainer /
-  reference (`training/match.py`), the Unreal game (`Source/PoSlapUnreal`, URLab in
+- **Layout (2026-12-01):** this repo does not train. `data/` holds everything read at run time (`models/` with arenas,
+  fingerprints, `brains/`, `league.json`, `winprob.json`; `characters/`; `roster.json`; `rules.json`;
+  `configs/reward_config.json`); `tools/` holds the app-side Python (reference match engine, generators, checks). The
+  slap trainer, league and win-probability fit live in `../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/` and
+  write into `data/` by path.
+- **Engines:** three engines step the same MuJoCo physics and read the same generated numbers: the Python
+  reference (`tools/match.py`, which the central trainer imports by path), the Unreal game (`Source/PoSlapUnreal`, URLab in
   `Plugins/UnrealRoboticsLab`: upstream + `Plugins/urlab_poslap.patch`, recreated by `scripts/setup_urlab.ps1`), and the browser port "PoSlap Arena" (`Web/`, MuJoCo WASM + onnxruntime-web).
-  `training/constants.py` + `training/rules.json` are the source; `training/gen_constants.py` writes
+  `tools/constants.py` + `data/rules.json` are the source; `tools/gen_constants.py` writes
   `Source/PoSlapUnreal/SlapShared.gen.h` and `Web/shared.gen.js` (`--check` in CI).
-- **MuJoCo is pinned to 3.10.0** in all three engines (`training/requirements.txt`, `Web/package.json`, URLab's
+- **MuJoCo is pinned to 3.10.0** in all three engines (`tools/requirements.txt`, `Web/package.json`, URLab's
   MuJoCo gitlink in `Plugins/urlab_poslap.patch`). 4.0.0 was evaluated on 2026-11-20 and changes match outcomes (the shipped brains KO a round earlier on the
   same seeds; `build_body.py`'s A12 fingerprint gate fails), so the upgrade waits for a retrain + re-gate.
 - **Physics & sim:** MuJoCo / URLab with Chaos disabled; gravity -9.81 m/s^2; seed via `-SlapSeed=<N>`.
@@ -92,15 +97,15 @@ MuJoCo Warp / URLab.
   `F4` hot-swap striker brain, `Space` skip replay / pause, `R` rematch.
 - **Contracts:** `USlapController::AppendZeroInitInputs` appends zero-initialised tail inputs without reordering;
   `RunNet` counts and sanitises non-finite outputs (`docs/BRAIN_IO.md`).
-- **Reward config:** penalty weights and curriculum thresholds live in `training/configs/reward_config.json`; the trainer
-  reads them and the Unreal DataAsset mirrors them (see `docs/reward_config.md`). Each penalty term is logged on its
+- **Reward config:** penalty weights and curriculum thresholds live in `data/configs/reward_config.json`; the central
+  trainer reads them by path and the Unreal DataAsset mirrors them (see `docs/reward_config.md`). Each penalty term is logged on its
   own (`reward_config.TermLog` -> `pen_torque_sq`, `pen_joint_ang_vel_sq`, `pen_action_rate_sq`, `pen_foot_slip` in
   TensorBoard and `telemetry.jsonl`, once per iteration).
 - **Web port checks:** the console prints `[policy] <brain>.onnx ... inference in the browser` on each corner's first
   decision (then once a minute); TAB shows fps, inference ms, the critics' reward estimate, stage and mode on an opaque
   panel; demo mode's idle clock is `Web/idle.js` (frames > 0.25 s ignored), tested by `Web/idle.test.mjs` through
   pytest (`tests/test_web_idle.py`); `/diag` caches its results 60 s per tab and build (`?fresh` re-probes).
-- **Folders:** `Content/Art/Raw/`, `Content/Art/Exports/`, `docs/`, `scripts/`, `SCREENSHOTS/`, `training/`, `Web/`.
+- **Folders:** `Content/Art/Raw/`, `Content/Art/Exports/`, `data/`, `docs/`, `scripts/`, `SCREENSHOTS/`, `tools/`, `Web/`.
 - **Content layout (Po Game Standard, Unreal):** every asset lives under `/Game/Project/`: `Agents/Athletes`,
   `Core/{Audio,FX,Cinematics}`, `DataAssets` (`DA_RewardConfig`, `DA_ShowcaseConfig`, selected in `Config/DefaultGame.ini`),
   `Environments/{Arena,Levels}`, `RL_Policies/Brains`; `UI/` has no assets (the HUD and overlay are C++ Slate). Move
@@ -119,7 +124,7 @@ MuJoCo Warp / URLab.
 | URLab (`Plugins/UnrealRoboticsLab`) is git-ignored and recreated by `scripts/setup_urlab.ps1` (upstream + `Plugins/urlab_poslap.patch`). Not a deviation from v3: vendoring is not required, a fresh clone builds after that one script | owner decision: a 2.3 GB clone with build output | `5ff2b5c` (owner) 2026-11-21 | track the plugin again |
 | `Content/Art/` (raw files, exports) and `Content/Data/` (staged brain binaries, cards) stay outside `/Game/Project` | files loaded by path, not assets | `cc7eb10` 2026-11-22 | — |
 | MSVC C4005/C4305 from URLab/MuJoCo headers silenced only around those includes (`SlapMuJoCo.h`); URLab's own sources still warn | third-party code, not tracked here | `cc7eb10` 2026-11-22 | — |
-| `training/parity_check.py` is `continue-on-error` in `deploy.yml`; it fails 5/6 today (rules 2, Grandpa vs Kim diverges at event 4) | owner design: blocking after the first green run | — | make it blocking once it passes |
+| `tools/parity_check.py` is `continue-on-error` in `deploy.yml`; it fails 5/6 today (rules 2, Grandpa vs Kim diverges at event 4) | owner design: blocking after the first green run | — | make it blocking once it passes |
 | Scripted HUD checks (`-SlapUiTest` etc.) suspend demo mode | their synthetic clicks bypass the idle clock; demo mode took the screen mid-check | `cc7eb10` 2026-11-22 | — |
 | The Unreal window keeps its own `POSLAP` title and build stamp; the web page shows them once, outside the canvas | a desktop game has no page (UU_AGENT build-stamp rule) | `cc7eb10` 2026-11-22 | — |
 
@@ -210,10 +215,11 @@ every publish. Tests never write into tracked files.
 
 - One engine at a time: close the Unreal editor before a commandlet, a `-game` check or a browser test, and never run
   two `UnrealEditor*` processes on this project (they lock the same packages and DDC). Kill what you started.
-- Training runs (`training/`, GPU) and Unreal runs compete for the same GPU: check `nvidia-smi` and the night queue
-  (`training/night_driver.py`, `queue_task.ps1`) before anything heavy; never delete a run modified in the last 24 h.
+- Central training runs (`../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/`, GPU) and Unreal runs compete for the
+  same GPU on this PC: check `nvidia-smi` and the night queue (that folder's `night_driver.py`, `queue_task.ps1`)
+  before anything heavy; never delete a run modified in the last 24 h.
 - `git status` before you start; commit only your own files (never `Saved/`, `Intermediate/`, `Binaries/`,
-  `Plugins/UnrealRoboticsLab/`, `training/runs/`, `Web/dist/`, screenshots outside `SCREENSHOTS/`). Pull/rebase before
+  `Plugins/UnrealRoboticsLab/`, `.venv/`, `Web/dist/`, screenshots outside `SCREENSHOTS/`). Pull/rebase before
   pushing; never force-push.
 - Asset moves touch many `.uasset` files at once: do them in their own commit while nobody else has the editor open.
 - Live site: see **Hosting** in section 1 for the budget. Run the full checks locally against `Web/dist` (the
@@ -222,28 +228,30 @@ every publish. Tests never write into tracked files.
 ## 3. Verify the repo
 
 One command sequence verifies the repo (ruff, pytest, then `verify_all.ps1`: cards, constants, naming, physics audit,
-browser engine, live relay, spectator API, web build, CUDA realism, and with `-Unreal` the editor build, UI test and
+browser engine, live relay, spectator API, web build, CUDA realism (only when the central trainer folder is beside
+this repo: it runs `../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/verify_realism.py` by path), and with `-Unreal` the editor build, UI test and
 every PoSlap.* automation test; run `scripts\setup_urlab.ps1` once per clone first):
 
 ```
 ruff check . && ruff format --check . && python -m pytest -q && powershell -ExecutionPolicy Bypass -File scripts\verify_all.ps1 -Unreal
 ```
 
-Last full run (2026-11-23): pytest 23 passed (incl. the Node demo-clock test); naming 815 assets, 0 errors; browser
-checks pass; `parity_check` 5/6 (non-blocking); build 0 warnings in `Source/PoSlapUnreal`; PoSlap.Showcase 3/3 on D3D12.
+Last full run (2026-12-01, after the training/ -> data/ + tools/ move): pytest 27 passed (incl. the Node demo-clock
+test and the R1 guest tests); browser checks pass; `parity_check` 5/6 (non-blocking); editor build succeeds; PoSlap.*
+7/7 on D3D12; UI test PASS (16/16 widget checks).
 
-The steps one by one, from the repo root (Python 3.12 venv with `training/requirements.txt`, or the CI set:
+The steps one by one, from the repo root (Python 3.12 venv `.venv` with `tools/requirements.txt`, or the CI set:
 `pip install "mujoco==3.10.0" numpy onnxruntime pytest ruff`):
 
 ```
 ruff check .
 ruff format --check .
-python -m pytest -q                                   # tests/ (cards, models, constants, a seeded match, rewards, physics contract)
+python -m pytest -q                                   # tests/ (cards, models, constants, a seeded match, reward mirror, physics contract, R1 guest)
 python scripts/check_naming.py                        # asset names + the /Game/Project layout
 cd Web; npm ci; cd ..
 foreach ($p in "gg","kk","gk") { node Web/check.mjs $p }; $env:SLAP_RULES=2; node Web/check.mjs gk; Remove-Item Env:SLAP_RULES
 node Web/live_check.mjs; node Web/api_check.mjs
-python training/parity_check.py --stun 0.55           # Python vs browser (non-blocking in CI, see deploy.yml)
+python tools/parity_check.py --stun 0.55              # Python vs browser (non-blocking in CI, see deploy.yml)
 python Web/build.py                                   # Web/dist + /diag + X-Commit header
 python -m http.server 8731 --directory Web/dist       # local check: http://127.0.0.1:8731/Web/ and /Web/diag.html
 ```
@@ -274,28 +282,30 @@ powershell -ExecutionPolicy Bypass -File scripts\screenshots.ps1 -Feature <name>
 
 Live (after a push to master): the workflow run ends with `Live: <url> at X-Commit <sha> ...`.
 
-## Reinforcement-learning training must use UNITE
+## Models and behaviours come from UNITE in PoPunkouterSoftware
 
-Owner rule (2026-11-29), for every Po app. Any new RL training in this repo, for any creature or robot, uses the UNITE
-framework at `../PoPunkouterSoftware/docs/unite`. Read its `RULES.md` before training. This applies whenever this repo
-trains an RL policy, including the first time it does.
+Owner rule (2026-12-01). This is an Unreal app, so its models and behaviours use the UNITE framework. UNITE is used
+only by the Unreal apps and by PoRobotTrain, which runs the same brains on the virtual and the real Unitree R1. Every
+other Po app does not use it.
 
-- **Train against the creature's contract.** Use `docs/unite/creatures/<creature>/contract.json`, which fixes the
-  131-observation / 28-action role-ordered interface and the contract physics, and use the real-Earth envelope in
-  `training-envelope.json`. If the body has no contract there, stop and report. Do not invent one.
-- **Export to the UNITE format.** That means a plain-MLP ONNX with no normalisation in the graph and a sidecar beside it.
-  It must pass `tools/verify_policy.py`. It may be called portable only after it passes the 10-corner envelope eval.
-- **Read UNITE by path.** Never copy UNITE files into this repo. Loaders and observation builders here are this repo's
-  own code; repos share no code.
-- **Load portable brains unchanged.** A brain trained elsewhere is not retrained or re-exported here. One example is the
-  Unitree R1 walk brain at `PoRobotTrain/logs/unite/r1_walk_*/policy.onnx`.
-- **Legacy brains are grandfathered.** Shipped non-UNITE brains keep running and are not migrated. New training runs,
-  including retrains of those brains, use UNITE.
-- **Direction: this whole repo moves onto UNITE.** Owner direction (2026-11-30): every Po RL repo ends up fully on UNITE,
-  not only its new runs. Whenever you touch training here, move it a step along `RULES.md` section 5 (Part 1 contract
-  lock, Part 2 interface and export guard, Part 3 runtime refusal, Part 5 legacy registry), and retrain a grandfathered
-  brain the UNITE way the next time it needs work. `/global/queue` on PoPunkouterSoftware tags every training job UNITE
-  or legacy; the goal is no legacy jobs left.
-  First blocker here: the five bodies (`grandpa`, `kim`, `matt`, `mom`, `tong`) have no UNITE creature (`RULES.md`
-  section 9, gap 7). Building their contracts through `tools/build_creatures.py` is an owner decision; until it is
-  made, report the gap rather than inventing an interface.
+- **Training happens in PoPunkouterSoftware, not here.** The models (creature bodies and contracts,
+  `docs/unite/creatures/<creature>/`) and the behaviours (brains: plain-MLP ONNX + sidecar + training card) this app
+  uses are trained with UNITE in `../PoPunkouterSoftware/docs/unite` (`tools/unite_train.py`, `tools/unite_eval.py`;
+  jobs are queued and tracked on PoPunkouterSoftware `/global/queue`). Follow its `RULES.md` and
+  `docs/AGENTS-SECTION.md`.
+- **This app loads finished brains.** Take them from the shared brain store (`tools/brains.py`, R44) unchanged, with
+  `--verify-sidecar --require-portable`, and refuse a mismatched contract, interface or physics hash. A brain is never
+  retrained or re-exported here.
+- **There is no `training/` folder here any more (2026-12-01).** The slap training code (env, rewards, PPO trainer,
+  evaluation, export, league, win probability, night queue, reports) now lives in
+  `../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/`; it reads and writes this app's `data/` by path. The runtime
+  data is in `data/` (models, brains, cards, roster, rules, reward config); the app-side contract loader, observation
+  builder and policy guard (`tools/r1_guest.py`) and the Python reference engine and checks stay in `tools/` so the
+  runtime matches the UNITE contract and goldens. Run new model or behaviour training in PoPunkouterSoftware.
+- **Read UNITE by path.** Never copy UNITE files into this repo; repos share no code.
+- **No contract, no training.** If a body has no creature contract in `docs/unite/creatures/`, stop and report it; do
+  not invent one.
+  Known gap: the five bodies (`grandpa`, `kim`, `matt`, `mom`, `tong`) have no UNITE creature (`RULES.md`
+  section 9, gap 7). Building their contracts through `tools/build_creatures.py` is an owner decision.
+- **Legacy brains** already shipped stay runnable and fenced as legacy; their replacements come from UNITE in
+  PoPunkouterSoftware.

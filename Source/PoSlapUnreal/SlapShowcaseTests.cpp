@@ -55,8 +55,8 @@ bool FSlapShowcaseOverlayTest::RunTest(const FString& Parameters)
 		TestTrue(FString::Printf(TEXT("overlay shows '%s'"), Row), Text.Contains(Row));
 	}
 
-	// The benchmark steps the same arena model the game imports (training/models, the one MuJoCo 3.10.0 trainers use).
-	const FString Xml = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("training/models/grandpa_vs_kim_arena.xml"));
+	// The benchmark steps the same arena model the game imports (data/models, the one MuJoCo 3.10.0 trainers use).
+	const FString Xml = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("data/models/grandpa_vs_kim_arena.xml"));
 	char Err[1000] = "";
 	mjModel* M = mj_loadXML(TCHAR_TO_UTF8(*Xml), nullptr, Err, sizeof(Err));
 	if (!TestNotNull(*FString::Printf(TEXT("arena model loads (%s)"), UTF8_TO_TCHAR(Err)), M)) return false;
@@ -87,9 +87,9 @@ bool FSlapShowcaseConfigTest::RunTest(const FString& Parameters)
 	if (!TestTrue(TEXT("showcase settings come from the asset"), Show && Show->GetPathName() == TEXT("/Game/Project/DataAssets/DA_ShowcaseConfig.DA_ShowcaseConfig"))) return false;
 	if (!TestTrue(TEXT("reward settings come from the asset"), Reward && Reward->GetPathName() == TEXT("/Game/Project/DataAssets/DA_RewardConfig.DA_RewardConfig"))) return false;
 
-	// The reward asset mirrors training/configs/reward_config.json (what the trainer reads)
+	// The reward asset mirrors data/configs/reward_config.json (what the trainer reads)
 	FString Raw;
-	const FString Json = FPaths::ProjectDir() / TEXT("training/configs/reward_config.json");
+	const FString Json = FPaths::ProjectDir() / TEXT("data/configs/reward_config.json");
 	if (!TestTrue(TEXT("reward_config.json reads"), FFileHelper::LoadFileToString(Raw, *Json))) return false;
 	TSharedPtr<FJsonObject> Root;
 	if (!TestTrue(TEXT("reward_config.json parses"), FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Raw), Root) && Root.IsValid())) return false;

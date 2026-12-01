@@ -9,19 +9,19 @@ import { Match } from "./sim.js";
 import { SwingTagger, Snap } from "./broadcast.js";
 
 const mj = await loadMujoco();
-// SLAP_PHYSICS=2|3: the same pairing on training/models/v<N>/ (arena, fingerprints) with the newest brain trained on a
+// SLAP_PHYSICS=2|3: the same pairing on data/models/v<N>/ (arena, fingerprints) with the newest brain trained on a
 // physics at or below it (<brain>_v3, else _v2, else the shipped one) - the browser engine's check for a physics version
 const PHYS = Number(process.env.SLAP_PHYSICS || 1);
 const remap = p => {
   if (PHYS < 2) return p;
-  const b = p.match(/^training\/models\/brains\/(\w+)\.onnx$/);
-  if (b) return [4, 3, 2].filter(v => v <= PHYS).map(v => `training/models/brains/${b[1]}_v${v}.onnx`).find(f => fs.existsSync(f)) ?? p;
-  const v = p.replace(/^training\/models\/(?!brains\/)/, `training/models/v${PHYS}/`);
+  const b = p.match(/^data\/models\/brains\/(\w+)\.onnx$/);
+  if (b) return [4, 3, 2].filter(v => v <= PHYS).map(v => `data/models/brains/${b[1]}_v${v}.onnx`).find(f => fs.existsSync(f)) ?? p;
+  const v = p.replace(/^data\/models\/(?!brains\/)/, `data/models/v${PHYS}/`);
   return fs.existsSync(v) ? v : p;
 };
 const read = p => { const q = remap(p); if (q !== p) console.error(`  physics ${PHYS}: ${p} -> ${q}`); return q; };
 const get = (p, kind) => (p = read(p), kind === "text" ? fs.readFileSync(p, "utf8") : kind === "json" ? JSON.parse(fs.readFileSync(p, "utf8")) : new Uint8Array(fs.readFileSync(p)));
-// SLAP_RULES=2: rules 2 (training/rules.json) on any physics - python's A/B switch of the same name (a check only: the
+// SLAP_RULES=2: rules 2 (data/rules.json) on any physics - python's A/B switch of the same name (a check only: the
 // page goes by the fingerprint's physics version, 4 on)
 Match.forceRules2 = process.env.SLAP_RULES === "2";
 const events = [], tags = [], tagger = new SwingTagger(), snap = new Snap();

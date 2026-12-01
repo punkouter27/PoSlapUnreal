@@ -2,7 +2,8 @@ name: Build & Deploy
 
 # The one workflow for this repo: Python checks -> the browser-engine checks -> bundle Web/dist -> (master only) deploy
 # it to the Azure Static Web App -> check the live commit (X-Commit), the page and /diag. Pull requests get the checks and the bundle, never
-# a deploy. Nothing here needs a GPU (verify_realism.py, the CUDA env checks, stays a local gate) and the Unreal
+# a deploy. Nothing here needs a GPU (verify_realism.py, the CUDA env checks, lives with the central trainer in
+# PoPunkouterSoftware/docs/unite/tasks/poslapunreal and is not run here; this repo does not train) and the Unreal
 # project is built locally (UE 5.8 is not on GitHub's runners).
 
 on:
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Pull LFS assets the bundle and checks need (brains, GLBs, audio, textures)
-        run: git lfs pull --include="training/models/brains/*.onnx,Web/assets/*.glb,Web/assets/audio/*.wav,Web/assets/tex/*"
+        run: git lfs pull --include="data/models/brains/*.onnx,Web/assets/*.glb,Web/assets/audio/*.wav,Web/assets/tex/*"
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -41,7 +42,7 @@ jobs:
           cache: npm
           cache-dependency-path: Web/package-lock.json
 
-      # ---- Python: lint, format, tests (MuJoCo pinned to URLab's 3.10.0, as training/requirements.txt) ----
+      # ---- Python: lint, format, tests (MuJoCo pinned to URLab's 3.10.0, as tools/requirements.txt) ----
 
       - name: Install the CPU Python dependencies
         run: python -m pip install --upgrade pip && python -m pip install "mujoco==3.10.0" numpy onnxruntime pytest ruff
@@ -77,18 +78,18 @@ jobs:
       # rounding may differ, so it reports without failing the job. Make it blocking after the first green run.
       - name: Python vs browser match parity
         continue-on-error: true
-        run: python training/parity_check.py --stun 0.55
+        run: python tools/parity_check.py --stun 0.55
 
-      - name: The dev server serves only Web/ and training/
+      - name: The dev server serves only Web/ and data/
         run: |
           python Web/serve.py --port 8099 &
           sleep 2
-          for path in /Web/index.html /training/models/grandpa_solo.xml; do
+          for path in /Web/index.html /data/models/grandpa_solo.xml; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:8099$path")
             echo "$path -> $code"
             test "$code" = "200" || { echo "expected 200 for $path"; exit 1; }
           done
-          for path in /.git/config /Saved/Logs/PoSlapUnreal.log /AGENTS.md; do
+          for path in /.git/config /Saved/Logs/PoSlapUnreal.log /AGENTS.md /tools/match.py; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:8099$path")
             echo "$path -> $code"
             test "$code" != "200" || { echo "$path must not be served"; exit 1; }

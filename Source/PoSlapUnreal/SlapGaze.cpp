@@ -1,4 +1,4 @@
-// Eye contact (match.py GAZE_/WATCH_ constants; training/constants.py holds the numbers for every engine).
+// Eye contact (match.py GAZE_/WATCH_ constants; tools/constants.py holds the numbers for every engine).
 
 #include "SlapController.h"
 
@@ -78,7 +78,7 @@ void USlapController::ApplyGaze(const mjModel* m, mjData* d)
 	mjtNum Rx[3];
 	mju_mulMatTVec3(Rx, Xm, WB);	// R^T * bias
 	// turn only (2026-10-29): the nod tilted Kim's face up toward a taller Grandpa, off where his slap trained to
-	// land; the nod stays the brain's in every engine (training/constants.py GAZE_* block: match.py, arena.py, sim.js)
+	// land; the nod stays the brain's in every engine (tools/constants.py GAZE_* block: match.py, arena.py, sim.js)
 	const int32 j = Watcher.YawIdx;
 	const double Want = FMath::Clamp(FMath::Atan2(Rx[1], Rx[0]), Watcher.Lo[j], Watcher.Hi[j]);
 	const double Blend = (1.0 - GazeGain) * Watcher.Goal[j] + GazeGain * Want;
