@@ -39,3 +39,6 @@ Web/dist/
 
 # Local clone of the URLab plugin (own git repo, ~2.3 GB with build output); not part of this repo
 Plugins/UnrealRoboticsLab/
+
+# local training leftovers; training lives in PoPunkouterSoftware
+/training/
