@@ -42,10 +42,10 @@ jobs:
           cache: npm
           cache-dependency-path: Web/package-lock.json
 
-      # ---- Python: lint, format, tests (MuJoCo pinned to URLab's 3.10.0, as tools/requirements.txt) ----
+      # ---- Python: lint, format, tests (MuJoCo 4.1.0, as tools/requirements.txt and URLab) ----
 
       - name: Install the CPU Python dependencies
-        run: python -m pip install --upgrade pip && python -m pip install "mujoco==3.10.0" numpy onnxruntime pytest ruff
+        run: python -m pip install --upgrade pip && python -m pip install "mujoco==4.1.0" numpy onnxruntime pytest ruff
 
       - name: ruff check
         run: ruff check .

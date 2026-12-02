@@ -1,5 +1,5 @@
 {
- "mujoco": "3.10.0",
+ "mujoco": "4.1.0",
  "model": "matt_solo.xml",
  "sha256": "f6046dd6205e3f095587cfed8c29d807658fd3d2e174cc9ad7d655701c223534",
  "option": {
@@ -307,7 +307,7 @@
  "geom_scale": {},
  "balance_offset_m": [
   0.005444691805402507,
-  1.06818770059107e-06
+  1.068187700589031e-06
  ],
  "drop_test_upright_s": 2.9999999999999583,
  "card": {

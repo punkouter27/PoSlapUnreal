@@ -1,7 +1,7 @@
-From e9fc1d6c4106aa75e1959df2b37c09aadf3d2ecd Mon Sep 17 00:00:00 2001
+From fe57a8552a03aca9dd062414ff640932dfa7fd95 Mon Sep 17 00:00:00 2001
 From: PoSlap <punkouter26@gmail.com>
 Date: Wed, 21 Oct 2026 14:28:05 -0400
-Subject: [PATCH 1/8] Pin MuJoCo to 3.10.0 (match PoSlap trainer)
+Subject: [PATCH 01/13] Pin MuJoCo to 3.10.0 (match PoSlap trainer)
 
 ---
  third_party/MuJoCo/src | 2 +-
@@ -15,13 +15,13 @@ index 67a1ea6..28009f9 160000
 -Subproject commit 67a1ea6dca4cd8f2c4d17ec5df8a3a5792a3d170
 +Subproject commit 28009f9105cd92784b7b0b30c0605a5e29107a77
 -- 
-2.55.0.windows.3
+2.56.0.windows.4
 
 
-From 14373b8981961f5a52e5d7c457f6f26cd094f84c Mon Sep 17 00:00:00 2001
+From 207ae3b364249b4e29da2dd30c7f6b9df3566090 Mon Sep 17 00:00:00 2001
 From: PoSlap <punkouter26@gmail.com>
 Date: Wed, 21 Oct 2026 14:50:39 -0400
-Subject: [PATCH 2/8] UE 5.8: JSON object keys are FSharedString
+Subject: [PATCH 02/13] UE 5.8: JSON object keys are FSharedString
 
 ---
  .../URLab/Private/Bridge/MsgpackHelpers.cpp   |  2 +-
@@ -139,13 +139,13 @@ index 9758d6f..2f812b9 100644
  					continue;
  				const TSharedPtr<FJsonObject>* QObj = nullptr;
 -- 
-2.55.0.windows.3
+2.56.0.windows.4
 
 
-From c6589d1397d809140d40f1debc8788426bd8d4f3 Mon Sep 17 00:00:00 2001
+From e16359901409d07cb76881789c0281223cdeb769 Mon Sep 17 00:00:00 2001
 From: PoSlap <punkouter26@gmail.com>
 Date: Wed, 21 Oct 2026 14:51:00 -0400
-Subject: [PATCH 3/8] UE 5.8: remaining FSharedString keys
+Subject: [PATCH 03/13] UE 5.8: remaining FSharedString keys
 
 ---
  Source/URLab/Private/Bridge/RpcDispatcher.cpp | 4 ++--
@@ -174,13 +174,13 @@ index 2f812b9..a9adf88 100644
  					if (Jid < 0)
  						Jid = mj_name2id(m, mjOBJ_JOINT, TCHAR_TO_UTF8(*JPair.Key));
 -- 
-2.55.0.windows.3
+2.56.0.windows.4
 
 
-From 165aef616968628d30116a7bdb1095b2d3437565 Mon Sep 17 00:00:00 2001
+From 2789581649bdca8517d69b4ac9b3cf609d597096 Mon Sep 17 00:00:00 2001
 From: punkouter26 <punkouter26@gmail.com>
 Date: Sun, 25 Oct 2026 12:19:00 -0400
-Subject: [PATCH 4/8] feat(android): add Android arm64-v8a build support for
+Subject: [PATCH 04/13] feat(android): add Android arm64-v8a build support for
  MuJoCo 3.10.0
 
 ---
@@ -362,13 +362,14 @@ index 0000000..8ce516f
 +Pop-Location
 +Write-Host "MuJoCo Android build complete: $stageDir/libmujoco.so" -ForegroundColor Green
 -- 
-2.55.0.windows.3
+2.56.0.windows.4
 
 
-From 74606a4dc2b4c2738a0832816bfed9236787ffc6 Mon Sep 17 00:00:00 2001
+From a4f33da496c98539310630775ab2ebb6af61cc0e Mon Sep 17 00:00:00 2001
 From: PoSlap <punkouter26@gmail.com>
 Date: Mon, 26 Oct 2026 04:09:43 -0400
-Subject: [PATCH 5/8] Android: stub libzmq/CoACD headers, package libmujoco.so
+Subject: [PATCH 05/13] Android: stub libzmq/CoACD headers, package
+ libmujoco.so
 
 The dev bridge (ZMQ) and mesh decomposition (CoACD) have no Android build;
 stub headers make their calls fail cleanly. URLab_UPL.xml copies
@@ -472,13 +473,13 @@ index 0000000..a152b3f
 +	</resourceCopies>
 +</root>
 -- 
-2.55.0.windows.3
+2.56.0.windows.4
 
 
-From 3a79fffe9d0d7dd649b8e711c5e2ddb2a921c3d1 Mon Sep 17 00:00:00 2001
+From 5866696c32e4cc2ae6940d5aa40c6e60e563e36e Mon Sep 17 00:00:00 2001
 From: PoSlap <punkouter26@gmail.com>
 Date: Mon, 26 Oct 2026 10:14:25 -0400
-Subject: [PATCH 6/8] Android: 16 KB page-aligned libmujoco.so (Android 15+)
+Subject: [PATCH 06/13] Android: 16 KB page-aligned libmujoco.so (Android 15+)
 
 ---
  third_party/MuJoCo/build_android.ps1 | 2 ++
@@ -502,13 +503,13 @@ index 8ce516f..380c80b 100644
  Write-Host "MuJoCo Android build complete: $stageDir/libmujoco.so" -ForegroundColor Green
 +
 -- 
-2.55.0.windows.3
+2.56.0.windows.4
 
 
-From b696fd1ba3628bb42ad94094c62d1f130a8e437d Mon Sep 17 00:00:00 2001
+From 0ffd562f17b2a60e9c362c45a12979acd46563bc Mon Sep 17 00:00:00 2001
 From: punko <punko@users.noreply.github.com>
 Date: Fri, 30 Oct 2026 16:59:41 -0400
-Subject: [PATCH 7/8] Twist controller: don't cache input assets in
+Subject: [PATCH 07/13] Twist controller: don't cache input assets in
  GC-invisible statics
 
 AMjArticulation::PostInitializeComponents kept IMC_TwistControl, IA_TwistMove and IA_TwistTurn in
@@ -548,13 +549,13 @@ index 3b9dc2a..bb93761 100644
  
  		if (DefaultIMC)
 -- 
-2.55.0.windows.3
+2.56.0.windows.4
 
 
-From 672dacd9857d1c08734875a7810ec6c22e0561f8 Mon Sep 17 00:00:00 2001
+From dd3ff1c9ed28572b1fa0d28428760082de1df90a Mon Sep 17 00:00:00 2001
 From: punko <punko@users.noreply.github.com>
 Date: Fri, 30 Oct 2026 18:48:06 -0400
-Subject: [PATCH 8/8] Build joints and bodies in Blueprint authoring order
+Subject: [PATCH 08/13] Build joints and bodies in Blueprint authoring order
 
 GetAttachChildren() order is rebuilt at load and differs in cooked builds
 (siblings come back name-sorted), which reorders the joints inside a body
@@ -676,5 +677,250 @@ index 97be0f3..18aba53 100644
  
  // ---------------------------------------------------------------------------
 -- 
-2.55.0.windows.3
+2.56.0.windows.4
+
+
+From 9e8de80ec4be47e4365a912a34e8d26bc35e365b Mon Sep 17 00:00:00 2001
+From: punkouter27 <punkouter27@gmail.com>
+Date: Tue, 10 Nov 2026 10:06:42 -0500
+Subject: [PATCH 09/13] Pin MuJoCo to 4.0.0 (match PoRace trainer)
+
+---
+ third_party/MuJoCo/src | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/third_party/MuJoCo/src b/third_party/MuJoCo/src
+index 28009f9..ac60eae 160000
+--- a/third_party/MuJoCo/src
++++ b/third_party/MuJoCo/src
+@@ -1 +1 @@
+-Subproject commit 28009f9105cd92784b7b0b30c0605a5e29107a77
++Subproject commit ac60eae30fa7e0d31315c38d9476752fb81be67e
+-- 
+2.56.0.windows.4
+
+
+From 7f5d30e036953de43151a4cb0507d5e8fde1d7bf Mon Sep 17 00:00:00 2001
+From: punkouter27 <punkouter27@gmail.com>
+Date: Tue, 10 Nov 2026 10:51:28 -0500
+Subject: [PATCH 10/13] MuJoCo 4.0: limit flags are mjtLimited, active and
+ actgravcomp are bools
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Private/MuJoCo/Components/Actuators/MjActuator.cpp      | 6 +++---
+ .../Private/MuJoCo/Components/Constraints/MjEquality.cpp    | 2 +-
+ Source/URLab/Private/MuJoCo/Components/Joints/MjJoint.cpp   | 6 +++---
+ Source/URLab/Private/MuJoCo/Components/Tendons/MjTendon.cpp | 4 ++--
+ 4 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/Source/URLab/Private/MuJoCo/Components/Actuators/MjActuator.cpp b/Source/URLab/Private/MuJoCo/Components/Actuators/MjActuator.cpp
+index cbbe72a..8c516cf 100644
+--- a/Source/URLab/Private/MuJoCo/Components/Actuators/MjActuator.cpp
++++ b/Source/URLab/Private/MuJoCo/Components/Actuators/MjActuator.cpp
+@@ -163,11 +163,11 @@ void UMjActuator::ExportTo(mjsActuator* Element, mjsDefault* Default)
+ 	if (bOverride_delay)
+ 		Element->delay = delay;
+ 	if (bOverride_ctrllimited)
+-		Element->ctrllimited = ctrllimited ? 1 : 0;
++		Element->ctrllimited = ctrllimited ? mjLIMITED_TRUE : mjLIMITED_FALSE;
+ 	if (bOverride_forcelimited)
+-		Element->forcelimited = forcelimited ? 1 : 0;
++		Element->forcelimited = forcelimited ? mjLIMITED_TRUE : mjLIMITED_FALSE;
+ 	if (bOverride_actlimited)
+-		Element->actlimited = actlimited ? 1 : 0;
++		Element->actlimited = actlimited ? mjLIMITED_TRUE : mjLIMITED_FALSE;
+ 	if (bOverride_ctrlrange)
+ 	{
+ 		for (int32 i = 0; i < FMath::Min(ctrlrange.Num(), 2); ++i)
+diff --git a/Source/URLab/Private/MuJoCo/Components/Constraints/MjEquality.cpp b/Source/URLab/Private/MuJoCo/Components/Constraints/MjEquality.cpp
+index 082efb5..16893dc 100644
+--- a/Source/URLab/Private/MuJoCo/Components/Constraints/MjEquality.cpp
++++ b/Source/URLab/Private/MuJoCo/Components/Constraints/MjEquality.cpp
+@@ -153,7 +153,7 @@ void UMjEquality::ExportTo(mjsEquality* Element)
+ 
+ 	// --- CODEGEN_EXPORT_START ---
+ 	if (bOverride_active)
+-		Element->active = active;
++		Element->active = active != 0;
+ 	if (bOverride_solref)
+ 	{
+ 		for (int32 i = 0; i < FMath::Min(solref.Num(), 2); ++i)
+diff --git a/Source/URLab/Private/MuJoCo/Components/Joints/MjJoint.cpp b/Source/URLab/Private/MuJoCo/Components/Joints/MjJoint.cpp
+index 1068492..a813822 100644
+--- a/Source/URLab/Private/MuJoCo/Components/Joints/MjJoint.cpp
++++ b/Source/URLab/Private/MuJoCo/Components/Joints/MjJoint.cpp
+@@ -210,9 +210,9 @@ void UMjJoint::ExportTo(mjsJoint* Element, mjsDefault* Default)
+ 			Element->springdamper[i] = springdamper[i];
+ 	}
+ 	if (bOverride_limited)
+-		Element->limited = limited ? 1 : 0;
++		Element->limited = limited ? mjLIMITED_TRUE : mjLIMITED_FALSE;
+ 	if (bOverride_ActFrcLimited)
+-		Element->actfrclimited = ActFrcLimited ? 1 : 0;
++		Element->actfrclimited = ActFrcLimited ? mjLIMITED_TRUE : mjLIMITED_FALSE;
+ 	if (bOverride_solreflimit)
+ 	{
+ 		for (int32 i = 0; i < FMath::Min(solreflimit.Num(), 2); ++i)
+@@ -244,7 +244,7 @@ void UMjJoint::ExportTo(mjsJoint* Element, mjsDefault* Default)
+ 			Element->actfrcrange[i] = ActFrcRange[i];
+ 	}
+ 	if (bOverride_actuatorgravcomp)
+-		Element->actgravcomp = actuatorgravcomp;
++		Element->actgravcomp = actuatorgravcomp != 0;
+ 	if (bOverride_margin)
+ 		Element->margin = margin;
+ 	if (bOverride_armature)
+diff --git a/Source/URLab/Private/MuJoCo/Components/Tendons/MjTendon.cpp b/Source/URLab/Private/MuJoCo/Components/Tendons/MjTendon.cpp
+index 4e89d8d..e636615 100644
+--- a/Source/URLab/Private/MuJoCo/Components/Tendons/MjTendon.cpp
++++ b/Source/URLab/Private/MuJoCo/Components/Tendons/MjTendon.cpp
+@@ -132,9 +132,9 @@ void UMjTendon::ExportTo(mjsTendon* Element, mjsDefault* def)
+ 	if (bOverride_group)
+ 		Element->group = group;
+ 	if (bOverride_limited)
+-		Element->limited = limited ? 1 : 0;
++		Element->limited = limited ? mjLIMITED_TRUE : mjLIMITED_FALSE;
+ 	if (bOverride_ActFrcLimited)
+-		Element->actfrclimited = ActFrcLimited ? 1 : 0;
++		Element->actfrclimited = ActFrcLimited ? mjLIMITED_TRUE : mjLIMITED_FALSE;
+ 	if (bOverride_range)
+ 	{
+ 		for (int32 i = 0; i < FMath::Min(range.Num(), 2); ++i)
+-- 
+2.56.0.windows.4
+
+
+From 9061968a7746e592bc2abb6d6edbf166d5db9ae5 Mon Sep 17 00:00:00 2001
+From: punkouter27 <punkouter27@gmail.com>
+Date: Tue, 10 Nov 2026 14:29:07 -0500
+Subject: [PATCH 11/13] MjBody: skip a frame drawn before the first snapshot
+ instead of disabling the body
+
+After a level travel the game can draw before the physics thread publishes its
+first render snapshot (XPos empty); every body then disabled its updates for
+good and stayed at its spawn pose.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Source/URLab/Private/MuJoCo/Components/Bodies/MjBody.cpp | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/Source/URLab/Private/MuJoCo/Components/Bodies/MjBody.cpp b/Source/URLab/Private/MuJoCo/Components/Bodies/MjBody.cpp
+index 27450df..e700f86 100644
+--- a/Source/URLab/Private/MuJoCo/Components/Bodies/MjBody.cpp
++++ b/Source/URLab/Private/MuJoCo/Components/Bodies/MjBody.cpp
+@@ -108,6 +108,12 @@ void UMjBody::ApplyRenderState(const FMjRenderSnapshot& Snap)
+ 
+ 	const int32 PosIdx = Id * 3;
+ 	const int32 QuatIdx = Id * 4;
++	// No snapshot published yet (the physics thread has not stepped since the model compiled): a frame drawn that early,
++	// after a level travel, used to disable this body for good below. Skip the frame instead.
++	if (Snap.XPos.Num() == 0 || Snap.XQuat.Num() == 0)
++	{
++		return;
++	}
+ 	if (Snap.XPos.Num() <= PosIdx + 2 || Snap.XQuat.Num() <= QuatIdx + 3)
+ 	{
+ 		UE_LOG(LogURLabBind, Warning,
+-- 
+2.56.0.windows.4
+
+
+From 0d2139dd1f55424b852b1b2a2d54661fec41585a Mon Sep 17 00:00:00 2001
+From: PoBoxUnreal <setup_urlab@localhost>
+Date: Wed, 2 Dec 2026 12:52:02 -0500
+Subject: [PATCH 12/13] Pin MuJoCo to 4.1.0 (UNITE v3 contract)
+
+---
+ third_party/MuJoCo/src | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/third_party/MuJoCo/src b/third_party/MuJoCo/src
+index ac60eae..86d5b44 160000
+--- a/third_party/MuJoCo/src
++++ b/third_party/MuJoCo/src
+@@ -1 +1 @@
+-Subproject commit ac60eae30fa7e0d31315c38d9476752fb81be67e
++Subproject commit 86d5b4407bb22242dfed458c1be8d7e0997ed492
+-- 
+2.56.0.windows.4
+
+
+From d4e3443860b32c1fb4243dac7951dba808dc57b4 Mon Sep 17 00:00:00 2001
+From: PoBoxUnreal <setup_urlab@localhost>
+Date: Wed, 2 Dec 2026 12:55:01 -0500
+Subject: [PATCH 13/13] MuJoCo 4.1: per-geom/per-flex solmix removed (kept as
+ ignored properties)
+
+---
+ .../URLab/Private/MuJoCo/Components/Deformable/MjFlexcomp.cpp | 3 +--
+ Source/URLab/Private/MuJoCo/Components/Geometry/MjGeom.cpp    | 4 ++--
+ Source/URLab/Public/MuJoCo/Components/Geometry/MjGeom.h       | 1 +
+ Source/URLab/Public/MuJoCo/Utils/MjBind.h                     | 2 --
+ 4 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/Source/URLab/Private/MuJoCo/Components/Deformable/MjFlexcomp.cpp b/Source/URLab/Private/MuJoCo/Components/Deformable/MjFlexcomp.cpp
+index 9772740..3119bf4 100644
+--- a/Source/URLab/Private/MuJoCo/Components/Deformable/MjFlexcomp.cpp
++++ b/Source/URLab/Private/MuJoCo/Components/Deformable/MjFlexcomp.cpp
+@@ -700,8 +700,7 @@ FString UMjFlexcomp::BuildFlexcompXml(const FString& MeshAssetName) const
+ 		}
+ 		if (bOverride_Friction && Friction.Num() > 0)
+ 			ContactAttrs += FString::Printf(TEXT(" friction=\"%s\""), *JoinFloats(Friction));
+-		if (bOverride_SolMix)
+-			ContactAttrs += FString::Printf(TEXT(" solmix=\"%f\""), SolMix);
++		// MuJoCo 4.1 removed per-flex solmix (now the global option/solmix rule): SolMix is ignored.
+ 		if (bOverride_ContactSolRef && ContactSolRef.Num() > 0)
+ 			ContactAttrs += FString::Printf(TEXT(" solref=\"%s\""), *JoinFloats(ContactSolRef));
+ 		if (bOverride_ContactSolImp && ContactSolImp.Num() > 0)
+diff --git a/Source/URLab/Private/MuJoCo/Components/Geometry/MjGeom.cpp b/Source/URLab/Private/MuJoCo/Components/Geometry/MjGeom.cpp
+index b1446a0..fe58165 100644
+--- a/Source/URLab/Private/MuJoCo/Components/Geometry/MjGeom.cpp
++++ b/Source/URLab/Private/MuJoCo/Components/Geometry/MjGeom.cpp
+@@ -421,8 +421,8 @@ void UMjGeom::ExportTo(mjsGeom* Element, mjsDefault* Default)
+ 		Element->mass = mass;
+ 	if (bOverride_density)
+ 		Element->density = density;
+-	if (bOverride_solmix)
+-		Element->solmix = solmix;
++	// MuJoCo 4.1 removed per-geom solmix (mixing is the global option/solmix rule); the property is kept so saved
++	// assets still load, but it is ignored.
+ 	if (bOverride_solref)
+ 	{
+ 		for (int32 i = 0; i < FMath::Min(solref.Num(), 2); ++i)
+diff --git a/Source/URLab/Public/MuJoCo/Components/Geometry/MjGeom.h b/Source/URLab/Public/MuJoCo/Components/Geometry/MjGeom.h
+index 5b3b870..2dfbe98 100644
+--- a/Source/URLab/Public/MuJoCo/Components/Geometry/MjGeom.h
++++ b/Source/URLab/Public/MuJoCo/Components/Geometry/MjGeom.h
+@@ -142,6 +142,7 @@ public:
+ 	UPROPERTY(EditAnywhere, Category = "MuJoCo|Geom", meta = (InlineEditConditionToggle))
+ 	bool bOverride_solmix = false;
+ 
++	/** Ignored since MuJoCo 4.1 (per-geom solmix was removed; mixing is the global option/solmix rule). */
+ 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "MuJoCo|Geom", meta = (EditCondition = "bOverride_solmix"))
+ 	float solmix = 0.0f;
+ 
+diff --git a/Source/URLab/Public/MuJoCo/Utils/MjBind.h b/Source/URLab/Public/MuJoCo/Utils/MjBind.h
+index 1c782c2..fe26cdd 100644
+--- a/Source/URLab/Public/MuJoCo/Utils/MjBind.h
++++ b/Source/URLab/Public/MuJoCo/Utils/MjBind.h
+@@ -73,7 +73,6 @@ struct GeomView
+ 	int geom_priority;
+ 	int geom_plugin;
+ 	mjtByte* geom_sameframe;
+-	mjtNum* geom_solmix;
+ 	mjtNum* geom_solref;
+ 	mjtNum* geom_solimp;
+ 	mjtNum* geom_size;
+@@ -112,7 +111,6 @@ struct GeomView
+ 		geom_priority = m->geom_priority[id];
+ 		geom_plugin = m->geom_plugin[id];
+ 		geom_sameframe = m->geom_sameframe + id * 1;
+-		geom_solmix = m->geom_solmix + id * 1;
+ 		geom_solref = m->geom_solref + id * mjNREF;
+ 		geom_solimp = m->geom_solimp + id * mjNIMP;
+ 		geom_size = m->geom_size + id * 3;
+-- 
+2.56.0.windows.4
 

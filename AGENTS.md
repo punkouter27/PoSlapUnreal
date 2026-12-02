@@ -89,9 +89,11 @@ MuJoCo Warp / URLab.
   `Plugins/UnrealRoboticsLab`: upstream + `Plugins/urlab_poslap.patch`, recreated by `scripts/setup_urlab.ps1`), and the browser port "PoSlap Arena" (`Web/`, MuJoCo WASM + onnxruntime-web).
   `tools/constants.py` + `data/rules.json` are the source; `tools/gen_constants.py` writes
   `Source/PoSlapUnreal/SlapShared.gen.h` and `Web/shared.gen.js` (`--check` in CI).
-- **MuJoCo is pinned to 3.10.0** in all three engines (`tools/requirements.txt`, `Web/package.json`, URLab's
-  MuJoCo gitlink in `Plugins/urlab_poslap.patch`). 4.0.0 was evaluated on 2026-11-20 and changes match outcomes (the shipped brains KO a round earlier on the
-  same seeds; `build_body.py`'s A12 fingerprint gate fails), so the upgrade waits for a retrain + re-gate.
+- **MuJoCo is pinned to 4.1.0** in all three engines (`tools/requirements.txt`, `Web/package.json`, URLab's
+  MuJoCo gitlink in `Plugins/urlab_poslap.patch`): MuJoCo 4.1.0 everywhere since 2026-12-02 (owner decision). The shipped
+  slap brains were trained and gated on 3.10.0 and are legacy: re-gate them on 4.1.0 before they count (the `parity_check`
+  5/6 baseline is from 3.10.0; on 2026-11-20 4.0.0 already changed match outcomes, KOs a round earlier on the same seeds).
+  The committed body fingerprints (`data/models/*_fingerprint.json`, A12) still record 3.10.0 until rebuilt.
 - **Physics & sim:** MuJoCo / URLab with Chaos disabled; gravity -9.81 m/s^2; seed via `-SlapSeed=<N>`.
 - **Controls:** `F1` mode (Watch / Play / Testbed), `F2`/`C` camera, `F3`/`Tab` telemetry + diagnostics,
   `F4` hot-swap striker brain, `Space` skip replay / pause, `R` rematch.
@@ -241,7 +243,7 @@ test and the R1 guest tests); browser checks pass; `parity_check` 5/6 (non-block
 7/7 on D3D12; UI test PASS (16/16 widget checks).
 
 The steps one by one, from the repo root (`uv run --no-project --python 3.12 --with-requirements tools/requirements.txt python ...` - no `.venv` in this repo - or the CI set:
-`pip install "mujoco==3.10.0" numpy onnxruntime pytest ruff`):
+`pip install "mujoco==4.1.0" numpy onnxruntime pytest ruff`):
 
 ```
 ruff check .

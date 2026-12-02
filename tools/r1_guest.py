@@ -114,9 +114,7 @@ class RoleObs:
             s["name"]: (int(s["start"]), int(s["size"]), float(s["scale"])) for s in contract["observation"]["slots"]
         }
         self.n_obs = int(contract["observation"]["n_obs"])
-        onehot_size = int(contract["roles"]["morphology_onehot_size"])
-        self.onehot = np.zeros(onehot_size)
-        self.onehot[int(contract["roles"]["morphology_id"])] = 1.0
+        self.morphology_desc = np.asarray(contract["roles"]["morphology_desc"], dtype=np.float64)
         self.gait_period_s = float(gait_period_s)
         index = {n: i for i, n in enumerate(joint_names)}
         self.joint_of_role = np.full(len(self.roles), -1)
@@ -150,7 +148,7 @@ class RoleObs:
             "velocity_commands": cmd,
             "gait_phase": gait,
             "role_mask": self.mask,
-            "morphology_onehot": self.onehot,
+            "morphology_desc": self.morphology_desc,
         }
         obs = np.zeros(self.n_obs, np.float32)
         for name, values in blocks.items():

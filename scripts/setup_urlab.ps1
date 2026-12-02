@@ -15,7 +15,7 @@ if (-not (Test-Path $plugin)) {
     if ($LASTEXITCODE -ne 0) { throw "git clone failed ($LASTEXITCODE)" }
     git -C $plugin -c user.name=PoSlap -c user.email=poslap@localhost am --3way $patch
     if ($LASTEXITCODE -ne 0) { throw "git am $patch failed ($LASTEXITCODE)" }
-    git -C $plugin submodule update --recursive   # the patch moves MuJoCo's gitlink to 3.10.0
+    git -C $plugin submodule update --recursive   # the patch moves MuJoCo's gitlink to 4.1.0
     if ($LASTEXITCODE -ne 0) { throw "submodule update failed ($LASTEXITCODE)" }
 }
 

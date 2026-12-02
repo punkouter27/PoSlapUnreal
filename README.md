@@ -1,6 +1,6 @@
 # PoSlap Unreal: Power Slap Biomechanics Simulation & RL Spectator Arena
 
-A high-fidelity competitive Power Slap sports biomechanics simulation and autonomous AI tournament arena built in **Unreal Engine 5.8** using **MuJoCo 3.10.0**, **UnrealRoboticsLab (URLab)**, and **Unreal NNE (Neural Network Engine)**.
+A high-fidelity competitive Power Slap sports biomechanics simulation and autonomous AI tournament arena built in **Unreal Engine 5.8** using **MuJoCo 4.1.0**, **UnrealRoboticsLab (URLab)**, and **Unreal NNE (Neural Network Engine)**.
 
 **Browser port (PoSlap Arena):** https://ashy-plant-0f75ec30f.3.azurestaticapps.net (status: `/diag`), deployed by `.github/workflows/deploy.yml` on every push to `master`.
 
@@ -25,7 +25,7 @@ A high-fidelity competitive Power Slap sports biomechanics simulation and autono
 ## Required Plugins & Engine Version
 
 * **Unreal Engine:** Version `5.8` (Windows x64).
-* **UnrealRoboticsLab (`Plugins/UnrealRoboticsLab`):** not tracked (its own ~2.3 GB clone); `scripts/setup_urlab.ps1` clones upstream, applies `Plugins/urlab_poslap.patch` (MuJoCo `3.10.0` + the UE 5.8 fixes) and builds its third-party libraries.
+* **UnrealRoboticsLab (`Plugins/UnrealRoboticsLab`):** not tracked (its own ~2.3 GB clone); `scripts/setup_urlab.ps1` clones upstream, applies `Plugins/urlab_poslap.patch` (MuJoCo `4.1.0` + the UE 5.8 fixes) and builds its third-party libraries.
 * **NNERuntimeORT:** Unreal Engine Neural Network Engine ONNX Runtime plugin (CPU execution on physics thread).
 * **ModelContextProtocol (`ModelContextProtocol` & `AllToolsets`):** Unreal MCP server enabled on `127.0.0.1:8000/mcp`.
 * **PythonScriptPlugin:** Automated editor scene generation, lighting setup, and material compilation.
@@ -37,7 +37,7 @@ A high-fidelity competitive Power Slap sports biomechanics simulation and autono
 
 ### 1. Repository Setup & Dependencies
 `Plugins/UnrealRoboticsLab` is not tracked: run `scripts/setup_urlab.ps1` once per clone (clone upstream URLab, apply
-`Plugins/urlab_poslap.patch`, build CoACD / MuJoCo 3.10.0 / libzmq, install the editor-Python packages URLab's MJCF
+`Plugins/urlab_poslap.patch`, build CoACD / MuJoCo 4.1.0 / libzmq, install the editor-Python packages URLab's MJCF
 importer needs); then the editor target builds. Exact verify commands: AGENTS.md, part 3.
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup_urlab.ps1
