@@ -5,6 +5,10 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\setup_urlab.ps1
 #
 # Safe to re-run: skips the clone and patch when the plugin folder already exists.
+#
+# Pin: upstream efbc5e2 + Plugins/urlab_poslap.patch (13 commits: UE 5.8 API fixes, Android build, MuJoCo moved to 4.1.0
+# (86d5b44, UNITE R46) and the MuJoCo 4.x API migration). To change the plugin: commit inside Plugins/UnrealRoboticsLab,
+# then append `git -C Plugins/UnrealRoboticsLab format-patch <last>..HEAD` to the patch.
 $ErrorActionPreference = 'Stop'
 $root   = Split-Path -Parent $PSScriptRoot
 $plugin = Join-Path $root 'Plugins/UnrealRoboticsLab'
@@ -13,10 +17,19 @@ $patch  = Join-Path $root 'Plugins/urlab_poslap.patch'
 if (-not (Test-Path $plugin)) {
     git clone --recurse-submodules https://github.com/URLab-Sim/UnrealRoboticsLab $plugin
     if ($LASTEXITCODE -ne 0) { throw "git clone failed ($LASTEXITCODE)" }
+    git -C $plugin checkout -q efbc5e2   # the upstream commit the patch is made against
     git -C $plugin -c user.name=PoSlap -c user.email=poslap@localhost am --3way $patch
     if ($LASTEXITCODE -ne 0) { throw "git am $patch failed ($LASTEXITCODE)" }
-    git -C $plugin submodule update --recursive   # the patch moves MuJoCo's gitlink to 3.10.0
+    git -C $plugin submodule update --recursive   # the patch moves MuJoCo's gitlink to 4.1.0
     if ($LASTEXITCODE -ne 0) { throw "submodule update failed ($LASTEXITCODE)" }
+}
+
+# the MuJoCo source the plugin builds must be the pinned one (4.1.0, the same as tools/requirements.txt and Web/)
+$MuJoCoPin = '4001000'   # mjVERSION_HEADER of MuJoCo 4.1.0
+$ver = Select-String -Path (Join-Path $plugin 'third_party/MuJoCo/src/include/mujoco/mujoco.h') -Pattern '#define mjVERSION_HEADER (\d+)' |
+    ForEach-Object { $_.Matches[0].Groups[1].Value }
+if ($ver -ne $MuJoCoPin) {
+    throw "URLab's MuJoCo source is mjVERSION_HEADER $ver, pinned 4.1.0 ($MuJoCoPin): an older clone needs the patch's commits 9-13 (git am) and 'git submodule update'"
 }
 
 # CoACD's build.ps1 hard-codes the "Visual Studio 17 2022" CMake generator; on a machine with only a newer Visual Studio

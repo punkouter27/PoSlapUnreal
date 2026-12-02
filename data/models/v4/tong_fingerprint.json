@@ -1,5 +1,5 @@
 {
- "mujoco": "3.10.0",
+ "mujoco": "4.1.0",
  "model": "tong_solo.xml",
  "physics": 4,
  "sha256": "411eb28395e0ca466752577b58fff6f01508538f3432762269543a81d281fd34",

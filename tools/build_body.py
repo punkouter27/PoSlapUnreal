@@ -25,7 +25,7 @@ import numpy as np
 
 HERE = Path(__file__).parent
 DATA = Path(__file__).resolve().parents[1] / "data"  # the runtime data: models/, characters/, roster.json, rules.json
-MUJOCO_PIN = "3.10.0"  # URLab's MuJoCo; trainer and Unreal must step identical physics
+MUJOCO_PIN = "4.1.0"  # URLab's MuJoCo; trainer and Unreal must step identical physics
 
 PARENT = {
     "pelvis": None,

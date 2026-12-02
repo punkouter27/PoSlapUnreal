@@ -1,6 +1,6 @@
 """The articulated athletes' physics contract (Po Game Standard): Earth gravity, joint limits, PD actuators, no
 collision between connected bodies, ground friction, primitive colliders and eye contact (gaze tracking through the
-neck joints). Checked on the arena the match engines load (data/models, MuJoCo 3.10.0)."""
+neck joints). Checked on the arena the match engines load (data/models, MuJoCo 4.1.0)."""
 
 import json
 import math

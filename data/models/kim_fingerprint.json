@@ -1,5 +1,5 @@
 {
- "mujoco": "3.10.0",
+ "mujoco": "4.1.0",
  "model": "kim_solo.xml",
  "sha256": "97ae872ddfc4ee1981f94b9c69593fd62f36269e43acef960baafcedb05ce13f",
  "option": {
@@ -303,7 +303,7 @@
   "shoulder_swing_r": -0.3839724354387525,
   "shoulder_twist_r": 0.4537856055185257
  },
- "root_height_m": 0.7889877207293582,
+ "root_height_m": 0.7889877207293583,
  "geom_scale": {
   "thigh_l": 0.9025,
   "thigh_r": 0.9025

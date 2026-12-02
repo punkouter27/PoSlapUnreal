@@ -1,5 +1,5 @@
 {
- "mujoco": "3.10.0",
+ "mujoco": "4.1.0",
  "model": "grandpa_solo.xml",
  "sha256": "a8cfed400c0d849002716509c21a1d8f4c000e2e2f9fbc371552fd1f958d56bf",
  "option": {

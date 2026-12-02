@@ -1,5 +1,5 @@
 {
- "mujoco": "3.10.0",
+ "mujoco": "4.1.0",
  "model": "mom_solo.xml",
  "physics": 3,
  "sha256": "bf2e54db786c4063f8df00cd69335061bebc919d214eb00046ccf53fc41272cd",

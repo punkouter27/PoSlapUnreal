@@ -295,7 +295,7 @@ def cost(a):
     (AUDIT / f"audit_cost_{a.pairing}.json").write_text(json.dumps(rows, indent=1))
 
 
-PEAK_MPS = 15.0  # the gate's hand speed: 1.5 x the fastest clean slap measured (~10 m/s, physics3.md); MuJoCo 3.10 has
+PEAK_MPS = 15.0  # the gate's hand speed: 1.5 x the fastest clean slap measured (~10 m/s, physics3.md); MuJoCo 4.1 has
 # no swept collision, so a shape is only caught if the hand lands inside it (+ margin) at some 5 ms step
 INFO_MPS = (5.0, 10.0, 20.0)  # also reported, not gated
 

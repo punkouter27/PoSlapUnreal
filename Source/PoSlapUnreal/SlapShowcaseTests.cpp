@@ -55,7 +55,7 @@ bool FSlapShowcaseOverlayTest::RunTest(const FString& Parameters)
 		TestTrue(FString::Printf(TEXT("overlay shows '%s'"), Row), Text.Contains(Row));
 	}
 
-	// The benchmark steps the same arena model the game imports (data/models, the one MuJoCo 3.10.0 trainers use).
+	// The benchmark steps the same arena model the game imports (data/models, the one MuJoCo 4.1.0 trainers use).
 	const FString Xml = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("data/models/grandpa_vs_kim_arena.xml"));
 	char Err[1000] = "";
 	mjModel* M = mj_loadXML(TCHAR_TO_UTF8(*Xml), nullptr, Err, sizeof(Err));

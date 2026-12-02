@@ -3,7 +3,7 @@
   "status": "READY_TO_RUN_DO_NOT_START",
   "description": "Natural body mechanics, anatomical human joint limits, PD firmness tunings, Earth gravity & anthropometric mass distribution, human strength/stamina ceilings, and simplified collision primitives.",
   "physics_engine": {
-    "simulator": "MuJoCo 3.10.0 (URLab pinned)",
+    "simulator": "MuJoCo 4.1.0 (URLab pinned)",
     "timestep_s": 0.005,
     "physics_hz": 200,
     "control_hz": 50,
