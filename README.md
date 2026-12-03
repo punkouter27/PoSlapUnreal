@@ -25,7 +25,7 @@ A high-fidelity competitive Power Slap sports biomechanics simulation and autono
 ## Required Plugins & Engine Version
 
 * **Unreal Engine:** Version `5.8` (Windows x64).
-* **UnrealRoboticsLab (`Plugins/UnrealRoboticsLab`):** not tracked (its own ~2.3 GB clone); `scripts/setup_urlab.ps1` clones upstream, applies `Plugins/urlab_poslap.patch` (MuJoCo `4.1.0` + the UE 5.8 fixes and the MuJoCo 4.x API migration) and builds its third-party libraries.
+* **UnrealRoboticsLab (`Plugins/UnrealRoboticsLab`):** not tracked (its own ~2.3 GB clone); `scripts/setup_urlab.ps1` clones upstream, applies `Plugins/urlab_poslap.patch` (MuJoCo `4.1.0` + the UE 5.8 fixes) and builds its third-party libraries.
 * **NNERuntimeORT:** Unreal Engine Neural Network Engine ONNX Runtime plugin (CPU execution on physics thread).
 * **ModelContextProtocol (`ModelContextProtocol` & `AllToolsets`):** Unreal MCP server enabled on `127.0.0.1:8000/mcp`.
 * **PythonScriptPlugin:** Automated editor scene generation, lighting setup, and material compilation.

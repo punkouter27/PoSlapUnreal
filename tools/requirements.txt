@@ -1,5 +1,5 @@
 # The app-side Python (tools/, scripts/, tests/): no trainer here (that is PoPunkouterSoftware/docs/unite/tasks/poslapunreal).
-# MuJoCo is pinned to URLab's version: the Python reference, Unreal and the browser must step identical physics.
+# MuJoCo 4.1.0 everywhere since 2026-12-02 (owner decision), the same as URLab: the Python reference, Unreal and the browser must step identical physics.
 mujoco==4.1.0
 numpy
 onnx
