@@ -7,7 +7,7 @@
 //
 // The overlay also has a "Benchmark sim speed" button (and key, B): a short, bounded run of a copy of the arena's MuJoCo
 // model on the CPU, off the game thread, reported as physics steps/s. Training runs MuJoCo Warp on the GPU with many
-// envs (the central trainer, PoPunkouterSoftware/docs/unite/tasks/poslapunreal), so the number is this machine's single-env physics speed, not the trainer's; the overlay says so.
+// envs (the central trainer; the PoSlapUnreal task trainer was retired 2026-12-02), so the number is this machine's single-env physics speed, not the trainer's; the overlay says so.
 //
 // Command line (used by the runtime screenshot check, docs/showcase.md):
 //   -DiagOverlay              start with the overlay visible

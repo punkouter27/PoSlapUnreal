@@ -865,7 +865,7 @@ def main():
             solo_pairs,
         )
         (out / f"{card['name']}_solo.xml").write_text(solo)
-        # the locomotion obstacle scene (S3/S4, PoPunkouterSoftware/docs/unite/tasks/poslapunreal/envs/locomotion.py): the same athlete on the same floor,
+        # the locomotion obstacle scene (S3/S4, envs/locomotion.py of the retired PoSlapUnreal task trainer, removed 2026-12-02): the same athlete on the same floor,
         # plus a LOW STEP to climb and the podium to walk around. The env moves and resizes both per world; the
         # solo and arena models are untouched, so the shipped brains and the Unreal import stay valid.
         step = (

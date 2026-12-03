@@ -223,7 +223,7 @@ private:
 		TArray<int32> Bodies, BodyParent;	// this athlete's bodies (id order) and each one's parent index in Bodies (-1 = root)
 		bool bFootDown[2] = { false, false };	// each sole's last contact state (the footstep's rising edge)
 		TArray<float> XPrev;				// brain X-ray: the observation at the last X-ray tick (empty = none yet)
-		// walk-in on the walking brain (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/envs/locomotion.py S2): command along the aisle, its gait clock
+		// walk-in on the walking brain (envs/locomotion.py S2 in the retired PoSlapUnreal task trainer, removed 2026-12-02): command along the aisle, its gait clock
 		TSharedPtr<UE::NNE::IModelInstanceCPU> WalkNet;
 		int32 WalkIn = 0, WalkOut = 1;
 		double WalkPhase = 0.0;

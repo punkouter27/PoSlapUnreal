@@ -4,7 +4,7 @@
 //
 // - the danger meter: the capture point (USlapController::Wobble) combined with the neck damage taken (the fatigue model:
 //   neck strength drops by neck_damage_per_snap x head snap per strike absorbed)
-// - FLINCH: the defender's head > 5 cm off where it stood before the contact (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/envs/arena.py's own flinch rule)
+// - FLINCH: the defender's head > 5 cm off where it stood before the contact (the flinch rule of envs/arena.py in the retired PoSlapUnreal task trainer, removed 2026-12-02)
 // - the per-strike instant replay at the turn's end, captioned (palm peak, head snap), skippable (a tap, SPACE)
 // - the scouting card between rounds: Elo, KO rate, the favourite slap side
 // - joint strain (TAB): shoulder / elbow / wrist |actuator force| / its force cap, as heat on the joints

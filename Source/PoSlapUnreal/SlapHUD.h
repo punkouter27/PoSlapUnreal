@@ -133,7 +133,7 @@ private:
 	FVector HeadNow[2], PelvisNow[2], JointNow[2][NumJoints];	// Unreal cm, live (a replay draws older poses)
 	float Strain[2][NumJoints] = {};		// |force| / cap, eased; PeakStrain: the most this turn
 	float PeakStrain[2][NumJoints] = {};
-	// the flinch (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/envs/arena.py's own rule: the defender's head > 5 cm off where it stood, before the contact)
+	// the flinch (the rule of envs/arena.py in the retired PoSlapUnreal task trainer, removed 2026-12-02: the defender's head > 5 cm off where it stood, before the contact)
 	int32 FlinchTurnKey = -1;
 	double FlinchTurnAt = -100.0, FlinchAt = -100.0;
 	FVector Head0 = FVector::ZeroVector;
@@ -198,7 +198,7 @@ private:
 	void Live(const FSlapHud& H);			// second screen: poses and events over a WebSocket (Web/live.py or Azure Web PubSub)
 	void LiveSend(const FString& Msg);
 	void PollSidecars(double Now);			// scripts/commentator.py's line, scripts/chat.py's hype
-	void LoadLeague();						// data/models/league.json (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py): one scouting line per brain
+	void LoadLeague();						// data/models/league.json (scouting.py in the retired PoSlapUnreal task trainer, removed 2026-12-02): one scouting line per brain
 
 	// ---- the Slate layer (SlapHUDMenu.cpp)
 	void BuildUi();
@@ -304,7 +304,7 @@ private:
 	int32 BigRound = 0, BigRoundMargin = 0, BigRoundWho = -1;	// or the round won by the most
 
 	// ---- the broadcast pass of 2026-11-12 (user: "do all" of the ten spectator features; render side first). Display only.
-	// the win probability (SlapHUDWinProb.cpp; PoPunkouterSoftware/docs/unite/tasks/poslapunreal/winprob.py -> data/models/winprob.json)
+	// the win probability (SlapHUDWinProb.cpp; winprob.py in the retired PoSlapUnreal task trainer, removed 2026-12-02 -> data/models/winprob.json)
 	void LoadWinProb();
 	double WinProb(const FSlapHud& H);		// P(red wins) from the score, knockdowns, neck, stamina; -1 = no model
 	void DrawWinProb(const FSlapHud& H);	// the thin row under the momentum bar
@@ -566,7 +566,7 @@ private:
 	bool bGasped = false;
 	TWeakObjectPtr<UAudioComponent> CrowdAudio;
 
-	// sidecars: chat hype (scripts/chat.py), the league (PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py)
+	// sidecars: chat hype (scripts/chat.py), the league (scouting.py in the retired PoSlapUnreal task trainer, removed 2026-12-02)
 	float Hype = 0.f;
 	FString ChatLine;
 	double ChatAt = -100.0;

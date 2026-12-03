@@ -266,7 +266,7 @@ void ASlapHUD::OnMatch(const FSlapHud& H, double Now)
 	if (PAChime) UGameplayStatics::PlaySound2D(this, PAChime, 0.55f);	// the PA before the bout (it carries its own hall)
 	HeadG.Reset();
 	Snap.Reset();
-	LoadLeague();	// PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py may have run since
+	LoadLeague();	// league.json may have changed since (its writer, scouting.py, went with the PoSlapUnreal task trainer retired 2026-12-02)
 	for (int32 a = 0; a < 2; ++a)	// a fresh match: clean cheeks, a clean floor
 	{
 		Print[a] = Bruise[a] = 0.f;

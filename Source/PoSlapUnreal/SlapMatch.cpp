@@ -52,7 +52,7 @@ void USlapController::StartMatch(mjModel* m, mjData* d)
 	const FString Dir = FPaths::Combine(FPaths::ProjectDir(), TEXT("Logs/Gameplay"), FDateTime::Now().ToString(TEXT("%y%m%d")));
 	IFileManager::Get().MakeDirectory(*Dir, true);
 	Log = IFileManager::Get().CreateFileWriter(*FPaths::Combine(Dir, FString::Printf(TEXT("match_%s_%d_ue.jsonl"), *FDateTime::Now().ToString(TEXT("%H%M%S")), First)), FILEWRITE_AllowRead);	// commentator/clipper tail it live
-	FString Brains[2];	// logged for PoPunkouterSoftware/docs/unite/tasks/poslapunreal/scouting.py (compare skips match_start)
+	FString Brains[2];	// logged for scouting.py (the retired PoSlapUnreal task trainer, removed 2026-12-02; compare skips match_start)
 	{
 		FScopeLock L(&HudLock);
 		Brains[0] = Hud.Brain[0];

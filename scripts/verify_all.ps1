@@ -1,7 +1,7 @@
 # Every check in one place. Run from the repo root:
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\verify_all.ps1
-#   powershell -ExecutionPolicy Bypass -File scripts\verify_all.ps1 -Quick   # skip the CUDA env checks
+#   powershell -ExecutionPolicy Bypass -File scripts\verify_all.ps1 -Quick   # no-op (the CUDA check was retired 2026-12-02)
 #   powershell -ExecutionPolicy Bypass -File scripts\verify_all.ps1 -Unreal  # add the editor build + the UI test
 #
 # AGENTS.md: "no unit-test suite; these are the tests". This runs all of them and reports one summary.
@@ -10,7 +10,7 @@
 
 [CmdletBinding()]
 param(
-    [switch]$Quick,     # skip the CUDA-only realism checks
+    [switch]$Quick,     # no-op, kept so old calls still work (the CUDA realism check was retired 2026-12-02)
     [switch]$Unreal,    # also build the editor and run the synthetic Unreal tests
     [switch]$SkipWeb    # skip the node checks (no node installed)
 )
@@ -52,14 +52,6 @@ if (-not $SkipWeb) {
         Step "Spectator API" { & node (Join-Path $Root "Web\api_check.mjs") }
     }
     Step "The web build" { Invoke-Py (Join-Path $Root "Web\build.py") }
-}
-
-# --- the CUDA-only gate -------------------------------------------------------------------------
-# The realism gate runs the brains in the training envs, which live with the central trainer (the UNITE task folder in
-# PoPunkouterSoftware, read by path, never copied): it runs only when that checkout sits beside this repo.
-$Task = Join-Path (Split-Path -Parent $Root) "PoPunkouterSoftware\docs\unite\tasks\poslapunreal"
-if (-not $Quick -and (Test-Path (Join-Path $Task "verify_realism.py"))) {
-    Step "AI realism (needs CUDA; central trainer)" { Invoke-Py (Join-Path $Task "verify_realism.py") }
 }
 
 # --- the editor ---------------------------------------------------------------------------------

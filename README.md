@@ -54,8 +54,9 @@ engine (`match.py`, `constants.py`, `brain_cpu.py`), `gen_constants.py` (writes 
 `physics_audit.py`), `build_body.py` and the UNITE R1 guest runtime (`r1_guest.py`).
 
 **Training is not done here.** Brains are trained only centrally, with UNITE in PoPunkouterSoftware; this app's
-slap trainer, league and win-probability fit live in `../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/` and write
-their brains, `league.json` and `winprob.json` into this repo's `data/` by path.
+slap trainer, league and win-probability fit were retired on 2026-12-02. New brains for this app's UNITE creature are
+trained with `../PoPunkouterSoftware/docs/unite/tools/unite_train.py`; the legacy brains, `league.json` and
+`winprob.json` in `data/` stay as they are (grandfathered).
 
 ### 2. Generate Character Bodies & Build Unreal Scene
 ```powershell

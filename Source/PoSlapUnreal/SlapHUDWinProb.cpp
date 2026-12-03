@@ -1,6 +1,6 @@
 // ASlapHUD: the win probability. Display only: it reads the HUD copy and writes nothing back.
 //
-// PoPunkouterSoftware/docs/unite/tasks/poslapunreal/winprob.py fits a logistic model on every logged match (data/models/winprob.json): P(red wins) from the
+// winprob.py (the retired PoSlapUnreal task trainer, removed 2026-12-02) fitted a logistic model on every logged match (data/models/winprob.json): P(red wins) from the
 // judges' running score, the knockdowns, the neck and stamina left, and the score weighted by how much of the match is
 // played. The five numbers all change sign when the corners swap and there is no bias term, so a level match reads 50 %.
 // The momentum bar above it is the brains' own short-term view (the critics, ~2 s ahead); this is the long view, calibrated

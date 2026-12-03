@@ -11,9 +11,9 @@ Steps automated:
 3. Runs `tools/build_body.py` for `<name>` solo and all cross-pairings against existing roster athletes
    (`grandpa`, `kim`, etc.), verifying A8-A12 realism checks.
 4. Searches for a clean reference slap (`tools/slap_demo.py search --char <name>`).
-5. Registers the athlete in `data/roster.json` and generates a ready-to-run round-robin training queue
-   (S1 -> S2 -> S3 -> L0-L3 -> L4 vs all opponents) in the central trainer's runs folder,
-   `../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/runs/<name>_queue.json` (training is not done in this repo).
+5. Registers the athlete in `data/roster.json` and builds a round-robin training queue
+   (S1 -> S2 -> S3 -> L0-L3 -> L4 vs all opponents). The queue was for the PoSlapUnreal task trainer, which was
+   retired on 2026-12-02; with its folder gone the queue is not written (training is not done in this repo).
 """
 
 import argparse

@@ -82,8 +82,9 @@ MuJoCo Warp / URLab.
 - **Layout (2026-12-01):** this repo does not train. `data/` holds everything read at run time (`models/` with arenas,
   fingerprints, `brains/`, `league.json`, `winprob.json`; `characters/`; `roster.json`; `rules.json`;
   `configs/reward_config.json`); `tools/` holds the app-side Python (reference match engine, generators, checks). The
-  slap trainer, league and win-probability fit live in `../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/` and
-  write into `data/` by path.
+  slap trainer, league and win-probability fit (the PoSlapUnreal task trainer) were retired on 2026-12-02. New brains
+  are trained with `../PoPunkouterSoftware/docs/unite/tools/unite_train.py`, only for this app's UNITE creature (the
+  R1 guest); legacy brains, `league.json` and `winprob.json` stay as they are (grandfathered).
 - **Engines:** three engines step the same MuJoCo physics and read the same generated numbers: the Python
   reference (`tools/match.py`, which the central trainer imports by path), the Unreal game (`Source/PoSlapUnreal`, URLab in
   `Plugins/UnrealRoboticsLab`: upstream + `Plugins/urlab_poslap.patch`, recreated by `scripts/setup_urlab.ps1`), and the browser port "PoSlap Arena" (`Web/`, MuJoCo WASM + onnxruntime-web).
@@ -217,9 +218,9 @@ every publish. Tests never write into tracked files.
 
 - One engine at a time: close the Unreal editor before a commandlet, a `-game` check or a browser test, and never run
   two `UnrealEditor*` processes on this project (they lock the same packages and DDC). Kill what you started.
-- Central training runs (`../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/`, GPU) and Unreal runs compete for the
-  same GPU on this PC: check `nvidia-smi` and the night queue (that folder's `night_driver.py`, `queue_task.ps1`)
-  before anything heavy; never delete a run modified in the last 24 h.
+- Central training runs (`../PoPunkouterSoftware/docs/unite/tools/unite_train.py`, GPU; the PoSlapUnreal task
+  trainer and its night queue were retired on 2026-12-02) and Unreal runs compete for the same GPU on this PC: check
+  `nvidia-smi` and the PoPunkouterSoftware `/global/training` before anything heavy; never delete a run modified in the last 24 h.
 - `git status` before you start; commit only your own files (never `Saved/`, `Intermediate/`, `Binaries/`,
   `Plugins/UnrealRoboticsLab/`, `.venv/`, `Web/dist/`, screenshots outside `SCREENSHOTS/`). Pull/rebase before
   pushing; never force-push.
@@ -230,8 +231,8 @@ every publish. Tests never write into tracked files.
 ## 3. Verify the repo
 
 One command sequence verifies the repo (ruff, pytest, then `verify_all.ps1`: cards, constants, naming, physics audit,
-browser engine, live relay, spectator API, web build, CUDA realism (only when the central trainer folder is beside
-this repo: it runs `../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/verify_realism.py` by path), and with `-Unreal` the editor build, UI test and
+browser engine, live relay, spectator API, web build (the CUDA realism check, `verify_realism.py`, went with the
+retired PoSlapUnreal task trainer on 2026-12-02), and with `-Unreal` the editor build, UI test and
 every PoSlap.* automation test; run `scripts\setup_urlab.ps1` once per clone first):
 
 ```
@@ -293,14 +294,15 @@ other Po app does not use it.
 - **Training happens in PoPunkouterSoftware, not here.** The models (creature bodies and contracts,
   `docs/unite/creatures/<creature>/`) and the behaviours (brains: plain-MLP ONNX + sidecar + training card) this app
   uses are trained with UNITE in `../PoPunkouterSoftware/docs/unite` (`tools/unite_train.py`, `tools/unite_eval.py`;
-  jobs are queued and tracked on PoPunkouterSoftware `/global/queue`). Follow its `RULES.md` and
+  jobs are queued and tracked on PoPunkouterSoftware `/global/training`). Follow its `RULES.md` and
   `docs/AGENTS-SECTION.md`.
 - **This app loads finished brains.** Take them from the shared brain store (`tools/brains.py`, R44) unchanged, with
   `--verify-sidecar --require-portable`, and refuse a mismatched contract, interface or physics hash. A brain is never
   retrained or re-exported here.
 - **There is no `training/` folder here any more (2026-12-01).** The slap training code (env, rewards, PPO trainer,
-  evaluation, export, league, win probability, night queue, reports) now lives in
-  `../PoPunkouterSoftware/docs/unite/tasks/poslapunreal/`; it reads and writes this app's `data/` by path. The runtime
+  evaluation, export, league, win probability, night queue, reports) moved to a PoSlapUnreal task trainer in
+  PoPunkouterSoftware, which was retired on 2026-12-02. New brains for this app's UNITE creature are trained with
+  `../PoPunkouterSoftware/docs/unite/tools/unite_train.py`; legacy brains stay as they are (grandfathered). The runtime
   data is in `data/` (models, brains, cards, roster, rules, reward config); the app-side contract loader, observation
   builder and policy guard (`tools/r1_guest.py`) and the Python reference engine and checks stay in `tools/` so the
   runtime matches the UNITE contract and goldens. Run new model or behaviour training in PoPunkouterSoftware.

@@ -2,8 +2,8 @@ name: Build & Deploy
 
 # The one workflow for this repo: Python checks -> the browser-engine checks -> bundle Web/dist -> (master only) deploy
 # it to the Azure Static Web App -> check the live commit (X-Commit), the page and /diag. Pull requests get the checks and the bundle, never
-# a deploy. Nothing here needs a GPU (verify_realism.py, the CUDA env checks, lives with the central trainer in
-# PoPunkouterSoftware/docs/unite/tasks/poslapunreal and is not run here; this repo does not train) and the Unreal
+# a deploy. Nothing here needs a GPU (verify_realism.py, the CUDA env checks, went with the retired PoSlapUnreal task
+# trainer, removed 2026-12-02; this repo does not train) and the Unreal
 # project is built locally (UE 5.8 is not on GitHub's runners).
 
 on:
