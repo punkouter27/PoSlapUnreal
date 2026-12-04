@@ -1,0 +1,7 @@
+{
+  "repo": "PoSlapUnreal",
+  "brains_dir": "data/models",
+  "no_index": "PoSlapUnreal has no brain index (it loads data/models/ by path)",
+  "runtime_lang": "cpp",
+  "out_dir": "Source/PoSlapUnreal/Unite"
+}
