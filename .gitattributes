@@ -16,3 +16,7 @@
 Content/Data/Brains/*.bin filter=lfs diff=lfs merge=lfs -text
 data/models/**/getup/*.npz filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text
+
+# UNITE brain packages travel byte for byte: the sidecar pins the sha256 of the .onnx and of the training card
+# (UNITE R10/R14), so no line-ending conversion may touch them.
+unite/brains/** -text
