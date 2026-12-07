@@ -3,7 +3,7 @@
   "checks": [
     {"id": "mujoco", "group": "api", "label": "MuJoCo WASM runtime", "purpose": "Physics: @mujoco/mujoco 4.1.0 loads, compiles the Grandpa vs Kim arena and steps it", "probe": "mujoco", "url": "node_modules/@mujoco/mujoco/mujoco.js", "arena": "../data/models/grandpa_vs_kim_arena.xml"},
     {"id": "mujoco-wasm", "group": "api", "label": "MuJoCo WASM binary", "purpose": "The physics engine's WebAssembly binary compiles in this browser", "probe": "wasm", "url": "node_modules/@mujoco/mujoco/mujoco.wasm"},
-    {"id": "ort", "group": "api", "label": "ONNX brain inference", "purpose": "onnxruntime-web runs one brain on a zero observation (latency = one decision)", "probe": "onnx", "url": "node_modules/onnxruntime-web/dist/ort.min.mjs", "brain": "../data/models/brains/grandpa_final_vs_kim.onnx"},
+    {"id": "ort", "group": "api", "label": "ONNX brain inference", "purpose": "onnxruntime-web runs one UNITE brain on a zero observation (latency = one decision)", "probe": "onnx", "url": "node_modules/onnxruntime-web/dist/ort.min.mjs", "brain": "../unite/brains/r1_stand_v5_portable/policy.onnx"},
     {"id": "ort-wasm", "group": "api", "label": "ONNX Runtime WASM binary", "purpose": "The inference runtime's WebAssembly binary compiles in this browser", "probe": "wasm", "url": "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm"},
     {"id": "webgl2", "group": "api", "label": "3D renderer (WebGL2)", "purpose": "three.js needs a WebGL2 context", "probe": "webgl2"},
     {"id": "brains", "group": "data", "label": "Brains (ONNX)", "purpose": "Every corner's policy for every matchup in loader.js", "probe": "matchups", "part": "brains"},

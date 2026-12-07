@@ -150,6 +150,7 @@ def fail_lfs_pointers():
         raise SystemExit("LFS pointers in dist (run 'git lfs pull'): " + ", ".join(bad))
 
 
+UNITE_PACKAGE_FILES = ("policy.onnx", "policy.json", "policy.training.json", "train_log.csv")
 STAMP = build_stamp()
 COMMIT = build_commit()
 loader = (WEB / "loader.js").read_text(encoding="utf-8")
@@ -158,7 +159,7 @@ brains = sorted(set(re.findall(r'brain: "(\w+)"', loader)))
 data = (
     matchup_files(loader)
     + [f"data/characters/{c}.json" for c in chars]
-    + [f"data/models/brains/{b}.onnx" for b in brains]
+    + [f"unite/brains/{b}/{f}" for b in brains for f in UNITE_PACKAGE_FILES]
     + [f for f in ["data/models/league.json"] if (ROOT / f).exists()]
 )  # scouting (app.js reads it if present)
 

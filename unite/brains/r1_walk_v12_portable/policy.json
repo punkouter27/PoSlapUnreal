@@ -1,0 +1,31 @@
+{
+  "policy_name": "policy",
+  "creature": "unitree_r1_a5",
+  "n_obs": 131,
+  "n_action": 28,
+  "opset": 17,
+  "input": "obs[1, 131]",
+  "output": "actions[1, 28]",
+  "interface_sha256": "baa53c0e2ab34bc8bf5b02ed6d4b7a068ecd28f399c12f9bf98358c23c0f5c6b",
+  "interface_sha256_16": "baa53c0e2ab34bc8",
+  "morphology_sha256": "b49bb36630232e25eebfd43e76bfb3f81b9d738fbd7f0bc7e48e4eb105a13ca3",
+  "physics_sha256": "04910ad7bdb703e54af793cc61def6275c23f15a83b4cc36fd47ef6b506b694e",
+  "policy_sha256": "fc0157c672e545768b50109ca119f835e4b824293f40a4e0f493f3de6f0b164a",
+  "mujoco": "4.1.0",
+  "contract_version": 3,
+  "unite_version": "v3.2",
+  "contract_path": "PoPunkouterSoftware/docs/unite/creatures/unitree_r1_a5/contract.json",
+  "status": "conforming",
+  "training_card": "policy.training.json",
+  "training_card_sha256": "1ebb5c5063f3cd4ff7ae1fd32e4cd14845d0ad544f6670feb9c70d18f277ee0c",
+  "envelope_version": 3,
+  "envelope_sha256_16": "0737a8a42619113c",
+  "tier": "release",
+  "skill": "walk",
+  "portable": true,
+  "not_portable_reasons": [],
+  "robot_ready": false,
+  "not_robot_ready_reasons": [
+    "tier 'release' is not 'robot'; a physical robot needs tier robot (R43)"
+  ]
+}

@@ -13,7 +13,7 @@ import http.server
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = ("Web", "data")  # the two directories the page actually reads
+ALLOWED = ("Web", "data", "unite")  # the directories the page actually reads
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

@@ -1,37 +1,37 @@
 [
- {
-  "name": "Grandpa Red",
-  "card": "grandpa",
-  "brain": "models/brains/grandpa_final_vs_kim.onnx"
- },
- {
-  "name": "Grandpa Blue",
-  "card": "grandpa",
-  "brain": "models/brains/grandpa_final.onnx"
- },
- {
-  "name": "Kim",
-  "card": "kim",
-  "brain": "models/brains/kim_final_vs_grandpa.onnx"
- },
- {
-  "name": "Grandpa Challenger",
-  "card": "grandpa",
-  "brain": "models/brains/grandpa_challenger_vs_kim.onnx"
- },
- {
-  "name": "MATT",
-  "card": "matt",
-  "brain": "models/brains/matt_final.onnx"
- },
- {
-  "name": "MOM",
-  "card": "mom",
-  "brain": "models/brains/mom_L0_candidate.onnx"
- },
- {
-  "name": "TONG",
-  "card": "tong",
-  "brain": "models/brains/tong_L0_candidate.onnx"
- }
+  {
+    "name": "Grandpa Red",
+    "card": "grandpa",
+    "brain": "unite/brains/r1_stand_v5_portable/policy.onnx"
+  },
+  {
+    "name": "Grandpa Blue",
+    "card": "grandpa",
+    "brain": "unite/brains/r1_stand_v5_portable/policy.onnx"
+  },
+  {
+    "name": "Kim",
+    "card": "kim",
+    "brain": "unite/brains/r1_walk_v12_portable/policy.onnx"
+  },
+  {
+    "name": "Grandpa Challenger",
+    "card": "grandpa",
+    "brain": "unite/brains/r1_walk_v12_portable/policy.onnx"
+  },
+  {
+    "name": "MATT",
+    "card": "matt",
+    "brain": "unite/brains/r1_stand_v5_portable/policy.onnx"
+  },
+  {
+    "name": "MOM",
+    "card": "mom",
+    "brain": "unite/brains/r1_stand_v5_portable/policy.onnx"
+  },
+  {
+    "name": "TONG",
+    "card": "tong",
+    "brain": "unite/brains/r1_walk_v12_portable/policy.onnx"
+  }
 ]

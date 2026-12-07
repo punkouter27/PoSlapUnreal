@@ -14,8 +14,7 @@ const mj = await loadMujoco();
 const PHYS = Number(process.env.SLAP_PHYSICS || 1);
 const remap = p => {
   if (PHYS < 2) return p;
-  const b = p.match(/^data\/models\/brains\/(\w+)\.onnx$/);
-  if (b) return [4, 3, 2].filter(v => v <= PHYS).map(v => `data/models/brains/${b[1]}_v${v}.onnx`).find(f => fs.existsSync(f)) ?? p;
+  if (p.startsWith("unite/brains/")) return p;
   const v = p.replace(/^data\/models\/(?!brains\/)/, `data/models/v${PHYS}/`);
   return fs.existsSync(v) ? v : p;
 };

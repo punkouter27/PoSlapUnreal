@@ -291,9 +291,24 @@ def stand(m, d, fp):
 def onnx_policy(path):
     import onnxruntime as ort
 
-    s = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
-    n = s.get_inputs()[0].shape[1]  # brains from before memory read the first 108 numbers, interface 3 the first 136
-    f = lambda o: s.run(None, {"obs": o[None, :n]})[0][0]
+    p = Path(path)
+    if not p.exists():
+        alt = DATA.parent / path
+        if alt.exists():
+            p = alt
+    s = ort.InferenceSession(str(p), providers=["CPUExecutionProvider"])
+    inp = s.get_inputs()[0]
+    n = inp.shape[1]  # UNITE v3 unitree_r1_a5 brains read 131 floats and emit 28 actions
+    in_name = inp.name
+
+    def f(o):
+        raw = s.run(None, {in_name: o[None, :n].astype(np.float32)})[0][0]
+        if raw.shape[0] < 30:
+            out = np.zeros(30, dtype=np.float32)
+            out[: raw.shape[0]] = raw
+            return out
+        return raw
+
     f.n_in = n  # the interface: the low-pass applies only to brains this wide (constants.lpf_on)
     return f
 

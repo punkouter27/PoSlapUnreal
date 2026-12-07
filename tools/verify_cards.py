@@ -259,17 +259,24 @@ def check_brains():
     for entry in roster:
         if entry["card"] not in card_names:
             fail(f"roster entry '{entry['name']}' points at an unknown card '{entry['card']}'")
-        brain = SRC / entry["brain"]
+        brain = ROOT / entry["brain"]
+        if not brain.exists():
+            brain = SRC / entry["brain"]
         if not brain.exists():
             fail(f"roster entry '{entry['name']}' points at a missing brain {entry['brain']}")
-    brains_dir = ROOT / "Content" / "Data" / "Brains"
-    if brains_dir.exists():
-        for bin_file in sorted(brains_dir.glob("*.bin")):
-            stem = bin_file.stem
-            if not (MODELS / "brains" / f"{stem}.onnx").exists():
-                fail(f"Content/Data/Brains/{bin_file.name} has no source brain data/models/brains/{stem}.onnx")
+    unite_brains = ROOT / "unite" / "brains"
+    if not unite_brains.is_dir():
+        fail("unite/brains/ directory missing (UNITE R52)")
+    else:
+        packages = sorted(unite_brains.glob("*/policy.onnx"))
+        if not packages:
+            fail("unite/brains/ has no UNITE policy.onnx packages")
+        for onnx in packages:
+            for req in ("policy.json", "policy.training.json", "train_log.csv"):
+                if not (onnx.parent / req).is_file():
+                    fail(f"{onnx.parent.relative_to(ROOT)} missing required UNITE package file {req}")
     if FAILURES == before:
-        print(f"  [PASS] {len(roster)} roster entries and the packaged brains all resolve.")
+        print(f"  [PASS] {len(roster)} roster entries and the UNITE brain packages all resolve.")
 
 
 def main():

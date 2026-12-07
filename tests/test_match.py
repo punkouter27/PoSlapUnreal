@@ -6,8 +6,8 @@ pytest.importorskip("onnxruntime")
 
 import match  # noqa: E402  (tools/ is on pythonpath, see pyproject.toml)
 
-RED = "models/brains/grandpa_final_vs_kim.onnx"
-BLUE = "models/brains/kim_final_vs_grandpa.onnx"
+RED = "unite/brains/r1_stand_v5_portable/policy.onnx"
+BLUE = "unite/brains/r1_walk_v12_portable/policy.onnx"
 
 
 @pytest.fixture(scope="module")

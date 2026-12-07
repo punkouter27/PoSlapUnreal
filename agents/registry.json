@@ -1,0 +1,43 @@
+{
+  "_comment": "Every .onnx brain in PoSlapUnreal (UNITE v3.2 RULES.md R22, R23, R52). All models live under unite/brains/ as verified 4-file portable UNITE packages.",
+  "schema_version": 1,
+  "app": "PoSlapUnreal",
+  "policies": [
+    {
+      "name": "r1_stand_v5_portable",
+      "path": "unite/brains/r1_stand_v5_portable/policy.onnx",
+      "app": "UNITE",
+      "creature": "unitree_r1_a5",
+      "skill": "stand",
+      "tier": "release",
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "baa53c0e2ab34bc8",
+      "morphology_sha256_16": "b49bb36630232e25",
+      "physics_sha256_16": "04910ad7bdb703e5",
+      "policy_sha256": "effa1edd71771c16d4608bc8ed1f90ccfa121035eccf0bc1e61986f3ff16c5cb",
+      "status": "conforming",
+      "portable": true,
+      "robot_ready": false,
+      "source": "shared brain store (R44), fetched via PoPunkouterSoftware/docs/unite/tools/brains.py"
+    },
+    {
+      "name": "r1_walk_v12_portable",
+      "path": "unite/brains/r1_walk_v12_portable/policy.onnx",
+      "app": "UNITE",
+      "creature": "unitree_r1_a5",
+      "skill": "walk",
+      "tier": "release",
+      "n_obs": 131,
+      "n_action": 28,
+      "interface_sha256_16": "baa53c0e2ab34bc8",
+      "morphology_sha256_16": "b49bb36630232e25",
+      "physics_sha256_16": "04910ad7bdb703e5",
+      "policy_sha256": "fc0157c672e545768b50109ca119f835e4b824293f40a4e0f493f3de6f0b164a",
+      "status": "conforming",
+      "portable": true,
+      "robot_ready": false,
+      "source": "shared brain store (R44), fetched via PoPunkouterSoftware/docs/unite/tools/brains.py"
+    }
+  ]
+}

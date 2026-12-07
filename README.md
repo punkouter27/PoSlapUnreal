@@ -38,7 +38,7 @@ A high-fidelity competitive Power Slap sports biomechanics simulation and autono
 ### 1. Repository Setup & Dependencies
 `Plugins/UnrealRoboticsLab` is not tracked: run `scripts/setup_urlab.ps1` once per clone (clone upstream URLab, apply
 `Plugins/urlab_poslap.patch`, build CoACD / MuJoCo 4.1.0 / libzmq, install the editor-Python packages URLab's MJCF
-importer needs); then the editor target builds. Exact verify commands: AGENTS.md, part 3.
+importer needs); then the editor target builds. Exact verify commands: `AGENTS.md` and `docs/AGENTS_REFERENCE.md`.
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup_urlab.ps1
 # Python: the reference engine + checks (Python 3.12; MuJoCo pinned in tools/requirements.txt). No trainer here.

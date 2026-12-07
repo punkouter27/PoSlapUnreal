@@ -91,7 +91,7 @@ async function matchupFiles(part) {
     const dir = mu.dir ?? "";
     if (part === "arenas") urls.add(`../data/models/${dir}${mu.xml}`);
     for (const c of mu.corners) {
-      if (part === "brains") urls.add(`../data/models/brains/${c.brain}.onnx`);
+      if (part === "brains") urls.add(`../unite/brains/${c.brain}/policy.onnx`);
       if (part === "bodies") { urls.add(`../data/models/${dir}${c.char}_fingerprint.json`); urls.add(`../data/characters/${c.char}.json`); }
     }
   }
@@ -118,7 +118,7 @@ const PROBES = {
     ort.env.wasm.wasmPaths = new URL("./node_modules/onnxruntime-web/dist/", document.baseURI).href;
     ort.env.wasm.numThreads = 1;
     const s = await ort.InferenceSession.create(await get(c.brain));
-    const n = Number(s.inputMetadata?.[0]?.shape?.[1]) || 136;
+    const n = Number(s.inputMetadata?.[0]?.shape?.[1]) || 131;
     const t0 = now();
     const out = (await s.run({ [s.inputNames[0]]: new ort.Tensor("float32", new Float32Array(n), [1, n]) }))[s.outputNames[0]];
     const ms = now() - t0;

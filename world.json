@@ -1,0 +1,22 @@
+{
+  "_comment": "PoSlapUnreal arena world declaration for UNITE v3.2 (RULES.md R18, R19, R37; checked by check_training.py world).",
+  "name": "poslap_arena",
+  "creatures": ["unitree_r1_a5"],
+  "scene": "data/models/grandpa_vs_kim_arena.xml",
+  "floor_friction": 0.9,
+  "terrain_rough_max_m": 0.0,
+  "terrain_slope_max_deg": 0.0,
+  "action_latency_ms": 0.0,
+  "condim": 3,
+  "gravity": [0.0, 0.0, -9.81],
+  "control_dt": 0.02,
+  "contact": {
+    "floor": {
+      "friction": [0.9, 0.02, 0.01],
+      "condim": 3,
+      "priority": 1
+    },
+    "cone": "pyramidal"
+  },
+  "notes": "Flat Power Slap arena podium and floor (data/models/*_arena.xml, MuJoCo 4.1.0, 200 Hz physics / 50 Hz control_dt=0.02 s). R1 guest runtime (tools/r1_guest.py) compiles unitree_r1_a5 on the arena geometry with contract physics."
+}

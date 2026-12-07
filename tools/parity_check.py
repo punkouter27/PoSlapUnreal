@@ -19,7 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / "data"  # the brains below are relative to it
-RED, BLUE = "models/brains/grandpa_final_vs_kim.onnx", "models/brains/kim_final_vs_grandpa.onnx"  # loader.js "gk"
+RED = "unite/brains/r1_stand_v5_portable/policy.onnx"
+BLUE = "unite/brains/r1_walk_v12_portable/policy.onnx"  # loader.js "gk"
 
 
 def play(rules, stun, specs):
